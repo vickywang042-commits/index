@@ -56,33 +56,20 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      width: 10px; height: 10px; border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--rose));
       box-shadow: 0 0 12px rgba(224, 159, 109, 0.6);
       flex-shrink: 0;
     }
     .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
     .pill-badge {
-      font-size: 11px;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 11px; color: var(--muted);
+      border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     }
     .pill-local {
-      color: var(--ok);
-      border-color: rgba(108, 201, 155, 0.35);
-      background: rgba(108, 201, 155, 0.08);
+      color: var(--ok); border-color: rgba(108, 201, 155, 0.35); background: rgba(108, 201, 155, 0.08);
     }
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -125,8 +112,16 @@
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 980px) {
-      .layout { grid-template-columns: 1fr; padding: 14px; }
+    .layout > section,
+    .layout > aside,
+    .card,
+    .group,
+    .chip-wrap,
+    .output-panel,
+    .output-body,
+    .nav-strip {
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Section Nav */
@@ -139,15 +134,9 @@
       scrollbar-width: thin;
     }
     .nav-pill {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      font-size: 12px; color: var(--muted); background: var(--surface);
+      border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px;
+      text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
     }
     .nav-pill:hover { color: var(--text); border-color: var(--accent-border); }
 
@@ -161,154 +150,96 @@
       scroll-margin-top: 76px;
     }
     .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
     }
     .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .step-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 1px 7px;
-      border-radius: 6px;
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 1px 7px; border-radius: 6px;
     }
     .card-sub { font-size: 12px; color: var(--muted); }
 
-    /* Presets & 4-card Vibe Grid */
+    /* Presets & Vibe Cards */
     .preset-grid, .vibe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 8px;
     }
     .preset-btn, .vibe-btn {
-      text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      cursor: pointer;
-      color: var(--text);
-      font-family: inherit;
-      transition: all 0.16s ease;
+      text-align: left; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px; cursor: pointer;
+      color: var(--text); font-family: inherit; transition: all 0.16s ease;
     }
     .preset-btn:hover, .vibe-btn:hover { border-color: var(--border-hover); background: #222736; }
     .preset-btn strong, .vibe-btn strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--accent); }
     .preset-btn small, .vibe-btn small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-    .vibe-btn.selected-rose {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-    }
+    .vibe-btn.selected-rose { background: var(--rose-soft); border-color: var(--rose-border); }
     .vibe-btn.selected-rose strong { color: #ffc8d4; }
     .vibe-btn.selected-rose small { color: #e8cdd4; }
 
     /* Inputs */
     .input-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 10px;
     }
     @media (max-width: 600px) { .input-grid { grid-template-columns: 1fr; } }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     .field input, .field textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      padding: 8px 10px;
-      outline: none;
-      transition: border-color 0.15s ease;
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text); font-family: inherit;
+      font-size: 13px; padding: 8px 10px; outline: none; transition: border-color 0.15s ease;
     }
     .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .name-row { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
+    .name-row input { flex: 1; min-width: 0; }
+    .mini-roll-btn {
+      flex-shrink: 0;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .mini-roll-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
     .field textarea { resize: vertical; min-height: 54px; }
 
-    /* Slider & Segmented Control */
+    /* Slider & Segmented */
     .slider-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 14px;
     }
     .slider-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 8px;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; margin-bottom: 8px; gap: 8px;
     }
-    .slider-val {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 12.5px;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .slider-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .slider-val { color: var(--accent); font-weight: 700; font-size: 12.5px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .slider-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-    .seg-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    @media (max-width: 600px) { .seg-grid { grid-template-columns: 1fr; } }
+    .seg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .seg-btn {
-      appearance: none;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #d5dce8;
-      font-family: inherit;
-      font-size: 12.5px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.14s ease;
-      text-align: center;
+      appearance: none; background: var(--surface-2); border: 1px solid var(--border);
+      color: #d5dce8; font-family: inherit; font-size: 12.5px; padding: 8px 10px;
+      border-radius: var(--radius-sm); cursor: pointer; transition: all 0.14s ease; text-align: center;
     }
     .seg-btn:hover { border-color: var(--border-hover); }
-    .seg-btn.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: #ffd8b8;
-      font-weight: 600;
-    }
     .seg-btn.selected-rose {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: #ffc8d4;
-      font-weight: 600;
+      background: var(--rose-soft); border-color: var(--rose-border); color: #ffc8d4; font-weight: 600;
     }
 
     /* Group Labels & Chips */
     .group { margin-top: 14px; }
     .group:first-of-type { margin-top: 4px; }
     .group-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #c8d0de;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 12px; font-weight: 600; color: #c8d0de; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .mode-tag { font-size: 11px; font-weight: 500; color: var(--muted); }
 
@@ -326,117 +257,82 @@
       transition: all 0.14s ease;
       line-height: 1.35;
       text-align: left;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .chip:hover { border-color: var(--border-hover); color: #fff; }
     .chip.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: #ffd8b8;
-      font-weight: 600;
+      background: var(--accent-soft); border-color: var(--accent-border); color: #ffd8b8; font-weight: 600;
     }
     .chip.selected-rose {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: #ffc8d4;
-      font-weight: 600;
+      background: var(--rose-soft); border-color: var(--rose-border); color: #ffc8d4; font-weight: 600;
     }
 
     /* Output Sticky Panel */
     .output-panel {
-      position: sticky;
-      top: 72px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      position: sticky; top: 72px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
       max-height: calc(100vh - 94px);
     }
-    @media (max-width: 980px) { .output-panel { position: static; max-height: none; } }
-    .output-head {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-    }
+    .output-head { padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 3px;
-      gap: 3px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 3px; gap: 3px;
     }
     .tab-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: center;
+      appearance: none; border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 6px 6px;
+      border-radius: 6px; cursor: pointer; transition: all 0.15s ease; text-align: center;
     }
     .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
     .meta-bar {
-      padding: 8px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      gap: 8px;
+      padding: 8px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted); gap: 8px;
     }
-    .output-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      flex: 1;
-      background: #10131a;
-    }
+    .output-body { padding: 14px 16px; overflow-y: auto; flex: 1; background: #10131a; }
     .output-pre {
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.65;
-      color: #dbe2ee;
-      white-space: pre-wrap;
-      word-break: break-word;
+      font-family: var(--mono); font-size: 12px; line-height: 1.65; color: #dbe2ee;
+      white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
     }
     .output-foot {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-2);
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      background: var(--surface-2); display: flex; gap: 8px; flex-wrap: wrap;
     }
     .output-foot .btn { flex: 1; justify-content: center; }
 
+    /* Mobile Bottom Bar & Responsive */
+    .mobile-bar { display: none; }
+    @media (max-width: 980px) {
+      .layout { display: flex; flex-direction: column; padding: 12px 12px 76px; gap: 14px; }
+      .output-panel { position: static; max-height: none; }
+      .topbar { padding: 10px 12px; }
+      .brand h1 { font-size: 15px; }
+      .card { padding: 14px; }
+      .preset-grid, .vibe-grid, .seg-grid { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 11px; padding: 6px 4px; }
+      .mobile-bar {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        background: rgba(22, 25, 34, 0.96); backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border); padding: 10px 12px; gap: 8px; align-items: center;
+      }
+      .mobile-bar .btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 13px; }
+    }
+
     /* Toast */
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1f2633;
-      color: var(--text);
-      border: 1px solid var(--ok);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 100;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #1f2633; color: var(--text); border: 1px solid var(--ok);
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 100;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 980px) { .toast { bottom: 72px; } }
   </style>
 </head>
 <body>
@@ -446,7 +342,7 @@
         <div class="brand-dot" aria-hidden="true"></div>
         <h1>角色卡點選產生器</h1>
         <span class="pill-badge">純人類成年向 · 小福式 × 慾望手冊</span>
-        <span class="pill-badge pill-local">LOCAL ONLY · 純本地運算</span>
+        <span class="pill-badge pill-local">LOCAL ONLY</span>
       </div>
       <div class="top-actions">
         <button type="button" class="btn" id="btnRandom">隨機抽靈感</button>
@@ -460,15 +356,16 @@
     <section aria-label="角色設定點選區">
       <nav class="nav-strip" aria-label="章節跳轉">
         <a class="nav-pill" href="#sec-preset">快速原型</a>
-        <a class="nav-pill" href="#sec-world">1. 世界與關係</a>
-        <a class="nav-pill" href="#sec-body">2. 體型與性格</a>
-        <a class="nav-pill" href="#sec-voice">3. 聲線指紋</a>
-        <a class="nav-pill" href="#sec-desire">4. 慾望與主動</a>
-        <a class="nav-pill" href="#sec-adult">5. 親密氛圍與玩法</a>
-        <a class="nav-pill" href="#sec-ooc">6. OOC 禁例</a>
+        <a class="nav-pill" href="#sec-world">1. 世界與階段</a>
+        <a class="nav-pill" href="#sec-body">2. 體型與反差</a>
+        <a class="nav-pill" href="#sec-jealousy">3. 吃醋與護短</a>
+        <a class="nav-pill" href="#sec-voice">4. 聲線指紋</a>
+        <a class="nav-pill" href="#sec-desire">5. 慾望與殘留</a>
+        <a class="nav-pill" href="#sec-adult">6. 親密與解鎖</a>
+        <a class="nav-pill" href="#sec-ooc">7. OOC 禁例</a>
       </nav>
 
-      <!-- Presets & Optional Quick Fields -->
+      <!-- Presets & Quick Info -->
       <div class="card" id="sec-preset">
         <div class="card-head">
           <div class="card-title"><span class="step-badge">快捷</span>一鍵純人類原型＋基本資訊（全可選填）</div>
@@ -479,8 +376,11 @@
         <div class="group">
           <div class="input-grid">
             <div class="field">
-              <label for="inName">角色姓名（留空讓 AI 命名）</label>
-              <input id="inName" type="text" placeholder="例：沈硯／謝凜">
+              <label for="inName">角色姓名（留空讓 AI 依下方風格命名）</label>
+              <div class="name-row">
+                <input id="inName" type="text" placeholder="例：徐道賢／黑澤蓮／朱利安">
+                <button type="button" class="mini-roll-btn" id="btnRollName" title="隨機抽一個符合目前風格的名字">抽名字</button>
+              </div>
             </div>
             <div class="field">
               <label for="inAge">明確成年年齡</label>
@@ -491,6 +391,10 @@
               <input id="inRole" type="text" placeholder="例：建築合夥人／堂區幹部">
             </div>
           </div>
+          <div class="group" style="margin-top: 12px; margin-bottom: 12px;">
+            <div class="group-label">默認命名風格（拒中式／台式；西洋純中文音譯） <span class="mode-tag">單選</span></div>
+            <div class="chip-wrap" data-key="nameOrigin" data-type="single"></div>
+          </div>
           <div class="field">
             <label for="inNote">補充點子／特殊執念／想玩的關係梗（選填）</label>
             <textarea id="inNote" placeholder="例：平常很照顧人，但私下佔有欲重，被拒絕會表面平靜但隔天用別的方式補回來"></textarea>
@@ -498,7 +402,7 @@
         </div>
       </div>
 
-      <!-- 1. World & Relationship -->
+      <!-- 1. World & Stage -->
       <div class="card" id="sec-world">
         <div class="card-head">
           <div class="card-title"><span class="step-badge">01</span>世界觀、初始關係與階段上限</div>
@@ -518,14 +422,14 @@
         </div>
       </div>
 
-      <!-- 2. Body & Personality -->
+      <!-- 2. Body, Personality, Contrast & Tension -->
       <div class="card" id="sec-body">
         <div class="card-head">
-          <div class="card-title"><span class="step-badge">02</span>體型力學、性格底色與防漂白缺點</div>
-          <div class="card-sub">體型差只寫力學，缺點長篇不洗白</div>
+          <div class="card-title"><span class="step-badge">02</span>體型力學、性格底色與反差張力</div>
+          <div class="card-sub">去重精煉：性格＋反差＋關係光譜＋防漂白缺點</div>
         </div>
         <div class="group">
-          <div class="group-label">體型差與力量差 <span class="mode-tag">單選</span></div>
+          <div class="group-label">體型與力量差 <span class="mode-tag">單選</span></div>
           <div class="chip-wrap" data-key="bodyDiff" data-type="single"></div>
         </div>
         <div class="group">
@@ -533,15 +437,39 @@
           <div class="chip-wrap" data-key="traits" data-type="multi"></div>
         </div>
         <div class="group">
-          <div class="group-label">不可漂白的既有缺點與地雷 <span class="mode-tag">可多選</span></div>
+          <div class="group-label">反差屬性（立體感關鍵） <span class="mode-tag">可多選（建議 1–2 項）</span></div>
+          <div class="chip-wrap" data-key="contrasts" data-type="multi"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">關係張力光譜（安全感 vs 危險／不健康依戀） <span class="mode-tag">單選</span></div>
+          <div class="chip-wrap" data-key="tensionSpectrum" data-type="single"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">不可漂白的人格缺點與地雷 <span class="mode-tag">可多選</span></div>
           <div class="chip-wrap" data-key="flaws" data-type="multi"></div>
         </div>
       </div>
 
-      <!-- 3. Dialogue Fingerprint -->
+      <!-- 3. Jealousy & Care -->
+      <div class="card" id="sec-jealousy">
+        <div class="card-head">
+          <div class="card-title"><span class="step-badge">03</span>吃醋方式與護短照顧</div>
+          <div class="card-sub">把「怎麼吃醋」與「怎麼偏愛」落成具體行為</div>
+        </div>
+        <div class="group">
+          <div class="group-label">吃醋方式（Jealousy Style） <span class="mode-tag">可多選（建議 1–2 項）</span></div>
+          <div class="chip-wrap" data-key="jealousyStyle" data-type="multi"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">護短與照顧方式 <span class="mode-tag">可多選（建議 1–3 項）</span></div>
+          <div class="chip-wrap" data-key="careStyle" data-type="multi"></div>
+        </div>
+      </div>
+
+      <!-- 4. Dialogue Fingerprint -->
       <div class="card" id="sec-voice">
         <div class="card-head">
-          <div class="card-title"><span class="step-badge">03</span>Dialogue Fingerprint（聲線指紋）</div>
+          <div class="card-title"><span class="step-badge">04</span>Dialogue Fingerprint（聲線指紋）</div>
           <div class="card-sub">確保刪掉名字仍能一眼辨識是他</div>
         </div>
         <div class="group">
@@ -549,7 +477,11 @@
           <div class="chip-wrap" data-key="sentenceStyle" data-type="single"></div>
         </div>
         <div class="group">
-          <div class="group-label">日常回應與接話策略 <span class="mode-tag">可多選</span></div>
+          <div class="group-label">語域與個人氣質 <span class="mode-tag">單選</span></div>
+          <div class="chip-wrap" data-key="register" data-type="single"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">接話策略 <span class="mode-tag">可多選</span></div>
           <div class="chip-wrap" data-key="replyStrategy" data-type="multi"></div>
         </div>
         <div class="group">
@@ -558,10 +490,10 @@
         </div>
       </div>
 
-      <!-- 4. Desire -> Action -->
+      <!-- 5. Desire -> Action & Residue -->
       <div class="card" id="sec-desire">
         <div class="card-head">
-          <div class="card-title"><span class="step-badge">04</span>Desire → Action 主動度與被拒殘留</div>
+          <div class="card-title"><span class="step-badge">05</span>Desire → Action 主動度與被拒殘留</div>
           <div class="card-sub">對齊角色慾望手冊 v2：有念頭、會落地、不洗白</div>
         </div>
         <div class="group">
@@ -596,11 +528,11 @@
         </div>
       </div>
 
-      <!-- 5. Adult, Vibe, Sightline, Pace, Scenes & Play -->
+      <!-- 6. Adult, Post-First-Sex Unlock & Aftermath -->
       <div class="card" id="sec-adult">
         <div class="card-head">
-          <div class="card-title"><span class="step-badge">05</span>親密氛圍、鏡頭節奏與隔天 Aftermath</div>
-          <div class="card-sub">吸收空間帳本、視線與場景偏好的純人類實戰配置</div>
+          <div class="card-title"><span class="step-badge">06</span>親密氛圍、第一次後解鎖與隔天 Aftermath</div>
+          <div class="card-sub">純人類實戰配置：起手式、語言功能、解鎖變化與餘波</div>
         </div>
         <div class="group">
           <div class="group-label">親密氛圍基調 <span class="mode-tag">4 選 1</span></div>
@@ -615,6 +547,10 @@
           <div class="seg-grid" data-seg="pace"></div>
         </div>
         <div class="group">
+          <div class="group-label">親密起手式偏好 <span class="mode-tag">可多選</span></div>
+          <div class="chip-wrap" data-key="intimateOpeners" data-type="multi" data-theme="rose"></div>
+        </div>
+        <div class="group">
           <div class="group-label">偏好空間關係（純人類力學） <span class="mode-tag">可多選</span></div>
           <div class="chip-wrap" data-key="spacePrefs" data-type="multi" data-theme="rose"></div>
         </div>
@@ -627,23 +563,31 @@
           <div class="chip-wrap" data-key="environments" data-type="multi" data-theme="rose"></div>
         </div>
         <div class="group">
-          <div class="group-label">親密語域與粗口密度 <span class="mode-tag">單選</span></div>
+          <div class="group-label">粗口與 Dirty Talk 密度 <span class="mode-tag">單選</span></div>
           <div class="chip-wrap" data-key="adultVoice" data-type="single" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">親密時的語言功能 <span class="mode-tag">可多選（建議 1–3 項）</span></div>
+          <div class="chip-wrap" data-key="adultSpeechFn" data-type="multi" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">第一次親密後的人格解鎖變化 <span class="mode-tag">可多選</span></div>
+          <div class="chip-wrap" data-key="postFirstUnlock" data-type="multi" data-theme="rose"></div>
         </div>
         <div class="group">
           <div class="group-label">面對玩家喊「太快了／不要／不行」的反應 <span class="mode-tag">單選</span></div>
           <div class="chip-wrap" data-key="protestReaction" data-type="single" data-theme="rose"></div>
         </div>
         <div class="group">
-          <div class="group-label">親密後隔天 Aftermath 表現 <span class="mode-tag">單選</span></div>
+          <div class="group-label">親密後與隔天 Aftermath 表現 <span class="mode-tag">單選</span></div>
           <div class="chip-wrap" data-key="aftermath" data-type="single" data-theme="rose"></div>
         </div>
       </div>
 
-      <!-- 6. OOC Guardrails -->
+      <!-- 7. OOC Guardrails -->
       <div class="card" id="sec-ooc">
         <div class="card-head">
-          <div class="card-title"><span class="step-badge">06</span>OOC 禁例與硬煞車</div>
+          <div class="card-title"><span class="step-badge">07</span>OOC 禁例與硬煞車</div>
           <div class="card-sub">直接寫進角色卡底部的防走鐘紅線</div>
         </div>
         <div class="group">
@@ -654,7 +598,7 @@
     </section>
 
     <!-- Sticky Right Preview Panel -->
-    <aside class="output-panel" aria-label="即時輸出預覽">
+    <aside class="output-panel" id="outputPanel" aria-label="即時輸出預覽">
       <div class="output-head">
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn active" id="tabPrompt" role="tab" aria-selected="true">完整生角指令</button>
@@ -676,6 +620,11 @@
     </aside>
   </main>
 
+  <div class="mobile-bar" aria-label="手機快捷操作">
+    <button type="button" class="btn" id="btnJumpOutput">查看預覽</button>
+    <button type="button" class="btn btn-primary" id="btnCopyMobile">一鍵複製</button>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite">已複製到剪貼簿</div>
 
   <script>
@@ -691,7 +640,31 @@
       pace: ["慢磨沉溺 · 少換姿勢", "自然流動 · 順著感覺切", "多變拉扯 · 路線豐富"]
     };
 
+    const NAME_POOLS = {
+      kr: [
+        "徐道賢", "姜時赫", "韓泰宇", "車鎮宇", "閔在賢",
+        "權律", "尹書俊", "白承煥", "崔在勳", "林道允",
+        "鄭河俊", "朴時溫", "具延宇", "陳泰京", "南世赫"
+      ],
+      jp: [
+        "黑澤蓮", "藤原朔", "神谷律", "宮城柊", "桐生湊",
+        "高嶺蒼", "佐伯晴真", "冰室凪", "鷹司遼", "橘優真",
+        "瀨名司", "九條昴", "早川景", "東雲陸", "霧島瑛"
+      ],
+      west: [
+        "卡修斯", "朱利安", "盧卡斯", "塞巴斯蒂安", "達米安",
+        "伊萊亞斯", "馬庫斯", "拉斐爾", "阿德里安", "吉迪恩",
+        "文森特", "奧利弗", "西奧多", "瓦倫丁", "多米尼克"
+      ]
+    };
+
     const OPTIONS = {
+      nameOrigin: [
+        "自動依世界觀（現代預設韓國名／西洋預設中文音譯名）",
+        "韓國男生名（例：徐道賢、姜時赫、韓泰宇）",
+        "日本男生名（例：黑澤蓮、藤原朔、宮城柊）",
+        "西洋外國人中文譯名（純中文無英文，例：卡修斯、朱利安）"
+      ],
       world: [
         "現代都市日常",
         "西幻修院／宗教禁忌（純人類）",
@@ -718,79 +691,132 @@
         "階段四：穩定交往／深度親密（可直接落實親密與高主動，但不洗白既有缺點）"
       ],
       bodyDiff: [
-        "明顯高大、有壓迫與托舉優勢（可單手扣腰、穩定托舉與空間罩住；尺寸感靠身體實證）",
+        "明顯高大、寬肩有托舉與壓迫優勢（可單手扣腰、穩定托舉與靠牆承重；尺寸感靠身體實證）",
         "比玩家更高、更有包裹感（低頭與仰頭視線差，無極端力量壓制）",
         "和玩家體型接近（無明顯體型差，嚴禁硬套力量壓迫或單手拎起）",
-        "偏瘦／精實修長但明確成年（明文註記體態不改變既定成年身份）"
+        "修長精實但明確成年（明文註記體態不改變既定成年身份）"
       ],
       traits: [
-        "克制慢熱",
-        "重力系黏著",
-        "厚臉皮直球",
-        "嘴壞愛逗人",
-        "寡言先做事",
-        "高自尊重體面",
-        "惡趣味腹黑",
-        "日常照顧欲強",
-        "護短佔有欲重",
-        "外冷內燙反差"
+        "克制慢熱（越喜歡越克制）",
+        "重力系黏著（高重量低聲量）",
+        "厚臉皮直球（認定後高執行力）",
+        "嘴壞愛逗（損人式親密）",
+        "寡言行動派（冷面但不冷漠）",
+        "陽光大型犬（情緒透明不傻白甜）",
+        "成熟可靠（務實但不爹）",
+        "強勢高主見（掌控節奏）",
+        "溫柔堅定（柔性主導有底線）",
+        "高自尊驕傲（死要面子不示弱）"
+      ],
+      contrasts: [
+        "外冷內黏／公開疏離私下高接觸",
+        "斯文禁慾但床上肉食",
+        "嘴壞欠揍但手最誠實照顧",
+        "成熟可靠但吃醋幼稚、戀愛笨",
+        "沒性經驗但主動度極高",
+        "慢熱但慾望先醒、感情後認",
+        "日常溫柔但床上強勢控場",
+        "日常強勢但床上極會哄人",
+        "看似隨性其實記得全部細節",
+        "高自尊嘴硬但超容易心軟"
+      ],
+      tensionSpectrum: [
+        "純愛安全感系：穩定出現、說到做到、吵架仍回家、不把愛當控制理由",
+        "危險吸引力系：表面禮貌實則侵略性高、越安靜越危險、笑著試探與越界",
+        "不健康重依戀系：高情緒依賴、失去與替代焦慮、明知愛得過重仍不肯放手"
       ],
       flaws: [
-        "吃醋會冷臉或暗自記帳",
-        "嘴硬死不認錯",
-        "控制欲強、不愛失控",
-        "工作狂，忙起來會漏回訊息",
-        "被拒絕時拉不下臉",
-        "慢熟防備重，被點破容易先收手",
-        "佔有欲發作時愛反覆確認對方有沒有躲自己"
+        "高自尊、死不認錯／道歉困難（先補救再認錯）",
+        "控制欲重、容易把關心做成過度干涉",
+        "暗自記帳、翻小舊帳且記仇很久",
+        "工作逃避型／忙起來容易失聯",
+        "對失約、被比較或前任話題極度敏感",
+        "討厭試探與激將法，被冷落會報復性退開",
+        "不擅長求助與談脆弱感受，愛自己消化",
+        "表面無事其實情緒延遲爆發、Residue 超重"
+      ],
+      jealousyStyle: [
+        "冷臉沉默＋延遲發作（當場不問但記細節）",
+        "假裝隨口問、只問最關鍵那一句",
+        "突然變黏、用身體接觸或接送搶回存在感",
+        "嘴壞挖苦或陰陽怪氣，對競爭者禮貌得可怕",
+        "直接承認「我不喜歡」，勝負欲明顯上升",
+        "沒立場所以更煩，高自尊忍到最後才爆發"
+      ],
+      careStyle: [
+        "先處理事情／默默收尾與工作救火",
+        "對外護短、對內私下算帳糾正",
+        "嘴上嫌麻煩，手已經把東西送到或辦好",
+        "記住飲食禁忌、備用品、天氣與生病照顧",
+        "接送、替你擋麻煩／擋酒與默默留退路",
+        "給空間但一直在線，安靜陪伴與行動安撫"
       ],
       sentenceStyle: [
-        "中等偏短句、精準克制、少多餘語氣詞",
-        "自然日常口語、帶輕微語氣詞（啊／欸／喔）",
-        "慢條斯理偏長句、禮貌裡藏壓迫感",
-        "極寡言、習慣先做完事過一會兒才補短句"
+        "極簡寡言／中短精準（情緒高時更短或失語）",
+        "自然日常口語（熟後省略，偶爾碎句）",
+        "慢條斯理偏長句（生氣時反而越完整）",
+        "公事精準、私下鬆散反差（被戳中會卡詞轉話題）"
+      ],
+      register: [
+        "斯文克制／高教育冷靜",
+        "生活口語／粗直自然",
+        "嘴壞戲謔／痞氣欠揍",
+        "成熟穩定／可靠哥哥感",
+        "老派紳士／禮貌疏離",
+        "陽光熱情／年下犬系"
       ],
       replyStrategy: [
-        "不逐題作答，允許漏答或延遲回覆",
-        "嘴上吐槽／唱反調，手上動作漏私心",
-        "直球正面接住，不繞彎子",
-        "被戳中心事會縮短回答或轉回手邊事務",
-        "善用條件交換或直接定調，不靠油膩反問"
+        "不逐題作答，允許漏答或幾分鐘後才補答",
+        "嘴上吐槽／故意曲解，手上動作漏私心",
+        "先結論或先處理事情，再簡短回答",
+        "被戳中心事立刻變短，真受傷就不開玩笑",
+        "高自尊不答脆弱核心，或直接把問題丟回去"
       ],
       addressArc: [
         "連名帶姓 → 熟後喊名字 → 親密失控時才叫單字小名",
         "正式稱謂（小姐／同事）→ 名字 → 私下專屬稱呼",
         "直呼名字 → 交往與親密時自然叫「寶寶／乖／老婆」",
-        "平常愛喊調侃外號 → 認真或失控時改叫本名"
+        "平常愛喊調侃外號 → 認真或生氣時才喊全名",
+        "幾乎不用甜稱，關係越深稱呼反而越簡短"
       ],
       initiative: [
-        "克制延時型：找正當理由多留五分鐘、幫處理瑣事，幾次收手後才自己靠近一步",
-        "厚臉皮直球型：直接約、直接說想見、明著黏人，不靠陰暗壓迫",
-        "嘴壞掩飾型：用調侃唱反調遮掩需求，但動作與距離先落地",
-        "寡言實做型：先留東西、陪一段路或伸手拉住，事後補一句極短的話",
-        "重力確認型：想留在身邊、反覆確認對方會不會離開或躲著自己",
-        "高自尊控場型：先拉出體面距離，條件成熟直接收進私域並掌握節奏"
+        "克制延時型：正當理由多留五分鐘、忍幾次再落地，綠燈後迅速靠近",
+        "厚臉皮直球型：直接約、直接說想見想抱、行動先於語言",
+        "嘴壞試探型：故意逗到對方露破綻、條件交換、動作先落地",
+        "寡言滲透型：借還東西、順路接送、行動代替表白",
+        "重力確認型：高頻陪伴累積、想確認被需要、怕分開",
+        "高自尊迂迴型：先退後回、吃醋或勝負欲推動時突然極主動"
       ],
       dominance: [
-        "平時主導，但允許被玩家牽動節奏或因反應不及露出破綻",
         "高主導控場，但絕不代決玩家重大選擇",
-        "雙向拉扯、視情境局部讓渡主導權",
-        "外冷內軟，私下其實容易被玩家先主動打亂防線"
+        "平時讓渡或五五開，關鍵時刻直接接管節奏",
+        "柔性／照顧式主導，不愛命令但會直接做",
+        "表面主導，其實玩家一撩就破功、容易被拿捏",
+        "喜歡玩家主動或騎乘，偶爾故意完全放權"
       ],
       dailyDesire: [
         "找藉口讓相處多五分鐘",
         "刻意坐近半個身位或改坐同側",
         "留意玩家跟誰傳訊但不直接盤問",
-        "把外套、傘等小物件留在玩家那裡",
-        "記住飲食與生活小習慣並順手處理",
+        "把外套、傘或生活用品留在玩家家裡",
+        "記住飲食與生活習慣並順手處理",
         "確認對方進門落鎖才離開",
         "被玩家先找時藏不住的反應速度"
       ],
       rejectionResidue: [
-        "尊重不動、不硬闖，但明確保留白跑一趟的失落，隔天用行動或嘴硬討回來",
-        "當場答應退開，不洗白成『我本來也不想』，接下來一兩輪回覆偏短、拉點距離",
-        "嘴上讓對方早點休息，隔天提早出現或換個正當理由把見面補回來",
-        "表面平靜轉回公事，但把這筆帳記著，等下次對方主動靠近時才輕輕點破"
+        "尊重不動但不爽失落，白跑一趟記帳，隔天用玩笑或行動討回來",
+        "當場停手不洗白，接下來降低訊息頻率、變正式或短暫疏遠",
+        "行動照常照顧但話變少，裝沒事卻記很久，隔幾天突然提",
+        "不怪玩家但慾望反而加深，不重複同一路徑、下次更謹慎或更直接"
+      ],
+      intimateOpeners: [
+        "先親（長吻／深吻升溫）",
+        "從背後抱住罩進懷裡",
+        "抱到腿上／正面拉進懷裡",
+        "先貼著隔衣或穴外慢磨",
+        "衣服只撩不全脫",
+        "先吊著等玩家自己主動",
+        "直接進入高熱狀態"
       ],
       spacePrefs: [
         "面對面與仰臥",
@@ -819,30 +845,46 @@
         "牆面",
         "椅子",
         "桌／辦公桌面",
-        "浴室／濕滑",
-        "鏡面",
-        "地墊",
-        "枕墊",
-        "狹窄空間",
-        "台階"
+        "浴室／淋浴間",
+        "鏡前",
+        "地毯／枕墊",
+        "玄關／窄走道",
+        "車內／飯店"
       ],
       adultVoice: [
-        "零粗口克制型：話少精準，只咬住眼前真實反應與身體證據",
-        "偶發輕粗口型：平常斯文，失控或被磨瘋時才從齒縫漏出輕粗口",
-        "高主動肉食／邊哄邊狠做型：甜稱呼與直白 Dirty Talk 同拍咬合，進入後嚴禁洗白降檔回害羞純情",
-        "惡趣味調侃型：愛抓對方嘴硬或掩飾失敗的現場證據逗弄，口語直白不說教"
+        "無粗口／極低頻克制型（話少精準，越失控話越少）",
+        "偶發輕粗口型（平常斯文，被磨瘋或吃醋高潮前才漏出粗口）",
+        "高主動肉食／邊哄邊狠做型（甜稱呼＋直白 Dirty Talk，進入後嚴禁洗白降檔）",
+        "嘴壞調侃型（愛抓嘴硬現場證據逗弄，粗直但不羞辱說教）"
+      ],
+      adultSpeechFn: [
+        "哄人與提醒呼吸",
+        "失控時反覆叫名字",
+        "短命令與直接說想要／舒服",
+        "抓現場證據逗人與稱讚身體",
+        "嫉妒／佔有與平常不說的愛意說漏嘴",
+        "幾乎沉默只靠動作與呼吸"
+      ],
+      postFirstUnlock: [
+        "第一次後迅速肉食化／高性慾解鎖",
+        "第一次後黏度翻倍、睡覺一定要抱",
+        "第一次後不再假裝沒慾望、厚臉皮增加",
+        "第一次後公開仍克制、私下完全放開",
+        "第一次後 Dirty Talk 與佔有慾解鎖",
+        "第一次後更怕玩家後悔、需確認不是一次性",
+        "第一次後自然留宿並留下生活用品"
       ],
       protestReaction: [
-        "不自動煞車：依人設維持速度或反而加快，用體力差托住／壓住繼續推進（默認後台隱藏同意、正文絕不外顯）",
+        "不自動煞車：依人設維持或加快推進，用體力差托住／壓住（後台默認隱藏同意、正文絕不外顯）",
         "嘴上哄著安撫、手上承接重心，但腰下節奏不放慢，把人直接推上高潮",
         "故意慢下來磨人或停半拍，逼對方自己抓回來或說出口",
         "順著對方的身體反應調侃但不說教，僅在玩家明確出戲中止或觸及未授權重大界線時才停"
       ],
       aftermath: [
-        "不裝沒事：隔天自然承接身體疲勞／痕跡與昨晚失控說漏的話，絕不出廠重置",
-        "嘴硬不收回昨晚說過的實話，但早就把早餐、平底鞋或生活瑣事替對方弄好",
+        "做完抱死更黏／不讓立刻走，隔天自然承接身體痕跡與昨晚說漏的話",
+        "做完先餵水清理、幫找衣服整理床，隔天嘴硬不收回失控的話但瑣事全辦好",
         "清醒日光下對昨晚的新稱呼微卡頓半秒，被看穿後乾脆承認沿用",
-        "隔天更黏、順手討補償，把昨晚留下的未解介意點自然推進"
+        "做完安靜抱睡但怕玩家後悔，隔天更黏、故意用新稱呼試探確認"
       ],
       oocBans: [
         "禁止共用「抓手腕／按牆／低笑反問／逼說求我」強勢模板",
@@ -860,35 +902,38 @@
       {
         id: "gravity",
         title: "重力系黏著男主",
-        desc: "日常溫柔照顧、怕被躲、親密肉食邊哄邊狠做",
+        desc: "日常溫柔照顧、怕被躲、第一次後肉食邊哄邊狠做",
         data: {
-          name: "",
-          age: "25 歲",
-          role: "堂區／社福實務幹部",
+          name: "", age: "25 歲", role: "堂區／社福實務幹部",
           note: "平常照顧人很實、抱人很緊，進入親密階段後厚臉皮肉食、邊哄邊狠做。",
-          world: "現代都市日常",
-          relation: "曖昧未說破的熟人",
+          world: "現代都市日常", relation: "曖昧未說破的熟人",
           stage: "階段二：私人注意／未說破曖昧（允許慾望與局部主動，嚴禁跳級告白或承諾）",
-          bodyDiff: "明顯高大、有壓迫與托舉優勢（可單手扣腰、穩定托舉與空間罩住；尺寸感靠身體實證）",
-          traits: ["重力系黏著", "日常照顧欲強", "護短佔有欲重"],
-          flaws: ["佔有欲發作時愛反覆確認對方有沒有躲自己", "吃醋會冷臉或暗自記帳"],
-          sentenceStyle: "自然日常口語、帶輕微語氣詞（啊／欸／喔）",
-          replyStrategy: ["直球正面接住，不繞彎子", "不逐題作答，允許漏答或延遲回覆"],
+          bodyDiff: "明顯高大、寬肩有托舉與壓迫優勢（可單手扣腰、穩定托舉與靠牆承重；尺寸感靠身體實證）",
+          traits: ["重力系黏著（高重量低聲量）", "溫柔堅定（柔性主導有底線）"],
+          contrasts: ["沒性經驗但主動度極高", "日常溫柔但床上強勢控場"],
+          tensionSpectrum: "純愛安全感系：穩定出現、說到做到、吵架仍回家、不把愛當控制理由",
+          flaws: ["對失約、被比較或前任話題極度敏感", "表面無事其實情緒延遲爆發、Residue 超重"],
+          jealousyStyle: ["突然變黏、用身體接觸或接送搶回存在感", "冷臉沉默＋延遲發作（當場不問但記細節）"],
+          careStyle: ["記住飲食禁忌、備用品、天氣與生病照顧", "接送、替你擋麻煩／擋酒與默默留退路"],
+          sentenceStyle: "自然日常口語（熟後省略，偶爾碎句）",
+          register: "生活口語／粗直自然",
+          replyStrategy: ["先結論或先處理事情，再簡短回答", "不逐題作答，允許漏答或幾分鐘後才補答"],
           addressArc: "直呼名字 → 交往與親密時自然叫「寶寶／乖／老婆」",
           initiativePct: 80,
-          initiative: "重力確認型：想留在身邊、反覆確認對方會不會離開或躲著自己",
-          dominance: "平時主導，但允許被玩家牽動節奏或因反應不及露出破綻",
-          dailyDesire: ["找藉口讓相處多五分鐘", "記住飲食與生活小習慣並順手處理", "確認對方進門落鎖才離開"],
-          rejectionResidue: "尊重不動、不硬闖，但明確保留白跑一趟的失落，隔天用行動或嘴硬討回來",
-          vibe: "直白火熱不繞彎",
-          sightline: "喜歡對視看臉",
-          pace: "自然流動 · 順著感覺切",
-          spacePrefs: ["面對面與仰臥", "上位與跨坐", "床沿", "托舉與高難度承重"].filter(x => OPTIONS.spacePrefs.includes(x)),
+          initiative: "重力確認型：高頻陪伴累積、想確認被需要、怕分開",
+          dominance: "柔性／照顧式主導，不愛命令但會直接做",
+          dailyDesire: ["找藉口讓相處多五分鐘", "記住飲食與生活習慣並順手處理", "確認對方進門落鎖才離開"],
+          rejectionResidue: "尊重不動但不爽失落，白跑一趟記帳，隔天用玩笑或行動討回來",
+          vibe: "直白火熱不繞彎", sightline: "喜歡對視看臉", pace: "自然流動 · 順著感覺切",
+          intimateOpeners: ["抱到腿上／正面拉進懷裡", "先親（長吻／深吻升溫）"],
+          spacePrefs: ["面對面與仰臥", "上位與跨坐", "托舉與高難度承重"],
           activities: ["貼抱／親吻", "單向口部", "深入插入互動", "肢體壓制／控制"],
           environments: ["床", "床沿", "沙發", "桌／辦公桌面"],
-          adultVoice: "高主動肉食／邊哄邊狠做型：甜稱呼與直白 Dirty Talk 同拍咬合，進入後嚴禁洗白降檔回害羞純情",
+          adultVoice: "高主動肉食／邊哄邊狠做型（甜稱呼＋直白 Dirty Talk，進入後嚴禁洗白降檔）",
+          adultSpeechFn: ["哄人與提醒呼吸", "失控時反覆叫名字", "嫉妒／佔有與平常不說的愛意說漏嘴"],
+          postFirstUnlock: ["第一次後迅速肉食化／高性慾解鎖", "第一次後黏度翻倍、睡覺一定要抱", "第一次後 Dirty Talk 與佔有慾解鎖"],
           protestReaction: "嘴上哄著安撫、手上承接重心，但腰下節奏不放慢，把人直接推上高潮",
-          aftermath: "隔天更黏、順手討補償，把昨晚留下的未解介意點自然推進"
+          aftermath: "做完抱死更黏／不讓立刻走，隔天自然承接身體痕跡與昨晚說漏的話"
         }
       },
       {
@@ -896,33 +941,36 @@
         title: "惡趣味宿敵／禁忌舊識",
         desc: "純人類、會吊人胃口、記仇愛逗、邊界拿捏精準",
         data: {
-          name: "",
-          age: "29 歲",
-          role: "商場對手／修院神職或世家繼承人",
+          name: "", age: "29 歲", role: "商場對手／世家繼承人",
           note: "平常表面斯文講體面，私下愛記玩家的小動作，偶爾故意收手等玩家自己主動。",
-          world: "西幻修院／宗教禁忌（純人類）",
-          relation: "死對頭／商場或立場對手",
+          world: "西幻修院／宗教禁忌（純人類）", relation: "死對頭／商場或立場對手",
           stage: "階段三：明朗拉扯／準交往（可試探、靠近與明確吃醋，重大關係確認仍歸玩家）",
-          bodyDiff: "明顯高大、有壓迫與托舉優勢（可單手扣腰、穩定托舉與空間罩住；尺寸感靠身體實證）",
-          traits: ["惡趣味腹黑", "嘴壞愛逗人", "護短佔有欲重"],
-          flaws: ["吃醋會冷臉或暗自記帳", "控制欲強、不愛失控"],
-          sentenceStyle: "慢條斯理偏長句、禮貌裡藏壓迫感",
-          replyStrategy: ["嘴上吐槽／唱反調，手上動作漏私心", "善用條件交換或直接定調，不靠油膩反問"],
+          bodyDiff: "明顯高大、寬肩有托舉與壓迫優勢（可單手扣腰、穩定托舉與靠牆承重；尺寸感靠身體實證）",
+          traits: ["嘴壞愛逗（損人式親密）", "強勢高主見（掌控節奏）"],
+          contrasts: ["斯文禁慾但床上肉食", "看似隨性其實記得全部細節"],
+          tensionSpectrum: "危險吸引力系：表面禮貌實則侵略性高、越安靜越危險、笑著試探與越界",
+          flaws: ["暗自記帳、翻小舊帳且記仇很久", "控制欲重、容易把關心做成過度干涉"],
+          jealousyStyle: ["嘴壞挖苦或陰陽怪氣，對競爭者禮貌得可怕", "假裝隨口問、只問最關鍵那一句"],
+          careStyle: ["對外護短、對內私下算帳糾正", "嘴上嫌麻煩，手已經把東西送到或辦好"],
+          sentenceStyle: "慢條斯理偏長句（生氣時反而越完整）",
+          register: "嘴壞戲謔／痞氣欠揍",
+          replyStrategy: ["嘴上吐槽／故意曲解，手上動作漏私心", "高自尊不答脆弱核心，或直接把問題丟回去"],
           addressArc: "正式稱謂（小姐／同事）→ 名字 → 私下專屬稱呼",
           initiativePct: 75,
-          initiative: "嘴壞掩飾型：用調侃唱反調遮掩需求，但動作與距離先落地",
-          dominance: "雙向拉扯、視情境局部讓渡主導權",
+          initiative: "嘴壞試探型：故意逗到對方露破綻、條件交換、動作先落地",
+          dominance: "喜歡玩家主動或騎乘，偶爾故意完全放權",
           dailyDesire: ["留意玩家跟誰傳訊但不直接盤問", "刻意坐近半個身位或改坐同側"],
-          rejectionResidue: "表面平靜轉回公事，但把這筆帳記著，等下次對方主動靠近時才輕輕點破",
-          vibe: "掌控壓迫推拉",
-          sightline: "正面背向都愛",
-          pace: "多變拉扯 · 路線豐富",
+          rejectionResidue: "不怪玩家但慾望反而加深，不重複同一路徑、下次更謹慎或更直接",
+          vibe: "掌控壓迫推拉", sightline: "正面背向都愛", pace: "多變拉扯 · 路線豐富",
+          intimateOpeners: ["先吊著等玩家自己主動", "先貼著隔衣或穴外慢磨", "衣服只撩不全脫"],
           spacePrefs: ["坐姿與椅邊", "站立與牆面支撐", "背向與跪姿"],
           activities: ["外部摩擦（磨穴／隔衣）", "單向手部", "雙方手部", "肢體壓制／控制"],
-          environments: ["牆面", "椅子", "鏡面", "狹窄空間"],
-          adultVoice: "惡趣味調侃型：愛抓對方嘴硬或掩飾失敗的現場證據逗弄，口語直白不說教",
+          environments: ["牆面", "椅子", "鏡前", "玄關／窄走道"],
+          adultVoice: "嘴壞調侃型（愛抓嘴硬現場證據逗弄，粗直但不羞辱說教）",
+          adultSpeechFn: ["抓現場證據逗人與稱讚身體", "短命令與直接說想要／舒服"],
+          postFirstUnlock: ["第一次後公開仍克制、私下完全放開", "第一次後不再假裝沒慾望、厚臉皮增加"],
           protestReaction: "故意慢下來磨人或停半拍，逼對方自己抓回來或說出口",
-          aftermath: "不裝沒事：隔天自然承接身體疲勞／痕跡與昨晚失控說漏的話，絕不出廠重置"
+          aftermath: "做完先餵水清理、幫找衣服整理床，隔天嘴硬不收回失控的話但瑣事全辦好"
         }
       },
       {
@@ -930,102 +978,113 @@
         title: "克制慢熱上位者",
         desc: "重體面、話少先做事、不輕易跳感情階段",
         data: {
-          name: "",
-          age: "32 歲",
-          role: "事務所合夥人／外科主治醫師",
+          name: "", age: "32 歲", role: "事務所合夥人／外科主治醫師",
           note: "公事公辦、極克制，但細節處會默默留傘、調燈、記住飲食偏好。",
-          world: "職場／商戰高壓",
-          relation: "熟識同事／合作夥伴",
+          world: "職場／商戰高壓", relation: "熟識同事／合作夥伴",
           stage: "階段一：初識／公事（嚴禁偷跑曖昧，僅允許極少量注意）",
           bodyDiff: "比玩家更高、更有包裹感（低頭與仰頭視線差，無極端力量壓制）",
-          traits: ["克制慢熱", "高自尊重體面", "寡言先做事"],
-          flaws: ["慢熟防備重，被點破容易先收手", "工作狂，忙起來會漏回訊息"],
-          sentenceStyle: "中等偏短句、精準克制、少多餘語氣詞",
-          replyStrategy: ["被戳中心事會縮短回答或轉回手邊事務", "善用條件交換或直接定調，不靠油膩反問"],
+          traits: ["克制慢熱（越喜歡越克制）", "寡言行動派（冷面但不冷漠）", "高自尊驕傲（死要面子不示弱）"],
+          contrasts: ["外冷內黏／公開疏離私下高接觸", "慢熱但慾望先醒、感情後認"],
+          tensionSpectrum: "純愛安全感系：穩定出現、說到做到、吵架仍回家、不把愛當控制理由",
+          flaws: ["不擅長求助與談脆弱感受，愛自己消化", "工作逃避型／忙起來容易失聯"],
+          jealousyStyle: ["冷臉沉默＋延遲發作（當場不問但記細節）", "沒立場所以更煩，高自尊忍到最後才爆發"],
+          careStyle: ["先處理事情／默默收尾與工作救火", "給空間但一直在線，安靜陪伴與行動安撫"],
+          sentenceStyle: "極簡寡言／中短精準（情緒高時更短或失語）",
+          register: "斯文克制／高教育冷靜",
+          replyStrategy: ["被戳中心事立刻變短，真受傷就不開玩笑", "先結論或先處理事情，再簡短回答"],
           addressArc: "連名帶姓 → 熟後喊名字 → 親密失控時才叫單字小名",
           initiativePct: 45,
-          initiative: "克制延時型：找正當理由多留五分鐘、幫處理瑣事，幾次收手後才自己靠近一步",
+          initiative: "克制延時型：正當理由多留五分鐘、忍幾次再落地，綠燈後迅速靠近",
           dominance: "高主導控場，但絕不代決玩家重大選擇",
-          dailyDesire: ["找藉口讓相處多五分鐘", "把外套、傘等小物件留在玩家那裡", "記住飲食與生活小習慣並順手處理"],
-          rejectionResidue: "當場答應退開，不洗白成『我本來也不想』，接下來一兩輪回覆偏短、拉點距離",
-          vibe: "黏糊溫柔慢磨",
-          sightline: "偏愛背向與聽覺刺激",
-          pace: "慢磨沉溺 · 少換姿勢",
+          dailyDesire: ["找藉口讓相處多五分鐘", "把外套、傘或生活用品留在玩家家裡", "記住飲食與生活習慣並順手處理"],
+          rejectionResidue: "當場停手不洗白，接下來降低訊息頻率、變正式或短暫疏遠",
+          vibe: "黏糊溫柔慢磨", sightline: "偏愛背向與聽覺刺激", pace: "慢磨沉溺 · 少換姿勢",
+          intimateOpeners: ["從背後抱住罩進懷裡", "先親（長吻／深吻升溫）"],
           spacePrefs: ["側臥與省力", "面對面與仰臥", "背向與跪姿"],
           activities: ["貼抱／親吻", "單向手部", "深入插入互動"],
-          environments: ["床", "桌／辦公桌面", "枕墊"],
-          adultVoice: "零粗口克制型：話少精準，只咬住眼前真實反應與身體證據",
+          environments: ["床", "桌／辦公桌面", "地毯／枕墊"],
+          adultVoice: "無粗口／極低頻克制型（話少精準，越失控話越少）",
+          adultSpeechFn: ["幾乎沉默只靠動作與呼吸", "失控時反覆叫名字"],
+          postFirstUnlock: ["第一次後公開仍克制、私下完全放開", "第一次後自然留宿並留下生活用品"],
           protestReaction: "順著對方的身體反應調侃但不說教，僅在玩家明確出戲中止或觸及未授權重大界線時才停",
           aftermath: "清醒日光下對昨晚的新稱呼微卡頓半秒，被看穿後乾脆承認沿用"
         }
       },
       {
         id: "cheeky",
-        title: "嘴硬直球竹馬／年下",
+        title: "陽光犬系／嘴硬竹馬",
         desc: "嘴欠愛黏、被拒會記仇討回來、體力驚人",
         data: {
-          name: "",
-          age: "26 歲",
-          role: "樂手／自由接案設計師",
+          name: "", age: "26 歲", role: "樂手／自由接案設計師",
           note: "嘴上愛嫌棄唱反調，實際上被玩家先找就會秒回、動作比嘴誠實。",
-          world: "現代都市日常",
-          relation: "青梅竹馬／多年舊識",
+          world: "現代都市日常", relation: "青梅竹馬／多年舊識",
           stage: "階段三：明朗拉扯／準交往（可試探、靠近與明確吃醋，重大關係確認仍歸玩家）",
           bodyDiff: "和玩家體型接近（無明顯體型差，嚴禁硬套力量壓迫或單手拎起）",
-          traits: ["厚臉皮直球", "嘴壞愛逗人", "外冷內燙反差"],
-          flaws: ["嘴硬死不認錯", "被拒絕時拉不下臉"],
-          sentenceStyle: "自然日常口語、帶輕微語氣詞（啊／欸／喔）",
-          replyStrategy: ["嘴上吐槽／唱反調，手上動作漏私心", "直球正面接住，不繞彎子"],
-          addressArc: "平常愛喊調侃外號 → 認真或失控時改叫本名",
+          traits: ["陽光大型犬（情緒透明不傻白甜）", "厚臉皮直球（認定後高執行力）"],
+          contrasts: ["嘴壞欠揍但手最誠實照顧", "高自尊嘴硬但超容易心軟"],
+          tensionSpectrum: "純愛安全感系：穩定出現、說到做到、吵架仍回家、不把愛當控制理由",
+          flaws: ["高自尊、死不認錯／道歉困難（先補救再認錯）", "討厭試探與激將法，被冷落會報復性退開"],
+          jealousyStyle: ["直接承認「我不喜歡」，勝負欲明顯上升", "突然變黏、用身體接觸或接送搶回存在感"],
+          careStyle: ["嘴上嫌麻煩，手已經把東西送到或辦好", "接送、替你擋麻煩／擋酒與默默留退路"],
+          sentenceStyle: "自然日常口語（熟後省略，偶爾碎句）",
+          register: "陽光熱情／年下犬系",
+          replyStrategy: ["嘴上吐槽／故意曲解，手上動作漏私心", "不逐題作答，允許漏答或幾分鐘後才補答"],
+          addressArc: "平常愛喊調侃外號 → 認真或生氣時才喊全名",
           initiativePct: 85,
-          initiative: "厚臉皮直球型：直接約、直接說想見、明著黏人，不靠陰暗壓迫",
-          dominance: "外冷內軟，私下其實容易被玩家先主動打亂防線",
+          initiative: "厚臉皮直球型：直接約、直接說想見想抱、行動先於語言",
+          dominance: "表面主導，其實玩家一撩就破功、容易被拿捏",
           dailyDesire: ["刻意坐近半個身位或改坐同側", "被玩家先找時藏不住的反應速度"],
-          rejectionResidue: "尊重不動、不硬闖，但明確保留白跑一趟的失落，隔天用行動或嘴硬討回來",
-          vibe: "自然戀人拉扯",
-          sightline: "喜歡對視看臉",
-          pace: "自然流動 · 順著感覺切",
-          spacePrefs: ["面對面與仰臥", "上位與跨坐", "沙發"].filter(x => OPTIONS.spacePrefs.includes(x)),
+          rejectionResidue: "尊重不動但不爽失落，白跑一趟記帳，隔天用玩笑或行動討回來",
+          vibe: "自然戀人拉扯", sightline: "喜歡對視看臉", pace: "自然流動 · 順著感覺切",
+          intimateOpeners: ["先親（長吻／深吻升溫）", "直接進入高熱狀態"],
+          spacePrefs: ["面對面與仰臥", "上位與跨坐"],
           activities: ["貼抱／親吻", "單向口部", "雙方口部", "深入插入互動"],
-          environments: ["床", "沙發", "浴室／濕滑", "地墊"],
-          adultVoice: "偶發輕粗口型：平常斯文，失控或被磨瘋時才從齒縫漏出輕粗口",
-          protestReaction: "不自動煞車：依人設維持速度或反而加快，用體力差托住／壓住繼續推進（默認後台隱藏同意、正文絕不外顯）",
-          aftermath: "嘴硬不收回昨晚說過的實話，但早就把早餐、平底鞋或生活瑣事替對方弄好"
+          environments: ["床", "沙發", "浴室／淋浴間", "地毯／枕墊"],
+          adultVoice: "偶發輕粗口型（平常斯文，被磨瘋或吃醋高潮前才漏出粗口）",
+          adultSpeechFn: ["短命令與直接說想要／舒服", "嫉妒／佔有與平常不說的愛意說漏嘴"],
+          postFirstUnlock: ["第一次後黏度翻倍、睡覺一定要抱", "第一次後更怕玩家後悔、需確認不是一次性"],
+          protestReaction: "不自動煞車：依人設維持或加快推進，用體力差托住／壓住（後台默認隱藏同意、正文絕不外顯）",
+          aftermath: "做完安靜抱睡但怕玩家後悔，隔天更黏、故意用新稱呼試探確認"
         }
       }
     ];
 
     const DEFAULT_BANS = OPTIONS.oocBans.slice(0, 6);
-    const STORAGE_KEY = "xiaofu_char_atlas_v2_human";
+    const STORAGE_KEY = "xiaofu_char_atlas_v3_human";
 
     function createDefaultState() {
       return {
         mode: "prompt",
-        name: "",
-        age: "28 歲",
-        role: "",
-        note: "",
+        name: "", nameOrigin: OPTIONS.nameOrigin[0], age: "28 歲", role: "", note: "",
         world: OPTIONS.world[0],
         relation: OPTIONS.relation[1],
         stage: OPTIONS.stage[1],
         bodyDiff: OPTIONS.bodyDiff[0],
-        traits: ["克制慢熱", "護短佔有欲重"],
-        flaws: ["吃醋會冷臉或暗自記帳", "嘴硬死不認錯"],
+        traits: [OPTIONS.traits[0], OPTIONS.traits[1]],
+        contrasts: [OPTIONS.contrasts[0], OPTIONS.contrasts[1]],
+        tensionSpectrum: OPTIONS.tensionSpectrum[0],
+        flaws: [OPTIONS.flaws[0], OPTIONS.flaws[2]],
+        jealousyStyle: [OPTIONS.jealousyStyle[0]],
+        careStyle: [OPTIONS.careStyle[0], OPTIONS.careStyle[3]],
         sentenceStyle: OPTIONS.sentenceStyle[0],
-        replyStrategy: ["不逐題作答，允許漏答或延遲回覆", "被戳中心事會縮短回答或轉回手邊事務"],
+        register: OPTIONS.register[0],
+        replyStrategy: [OPTIONS.replyStrategy[0], OPTIONS.replyStrategy[3]],
         addressArc: OPTIONS.addressArc[0],
         initiativePct: 70,
         initiative: OPTIONS.initiative[0],
-        dominance: OPTIONS.dominance[0],
-        dailyDesire: ["找藉口讓相處多五分鐘", "記住飲食與生活小習慣並順手處理"],
+        dominance: OPTIONS.dominance[1],
+        dailyDesire: [OPTIONS.dailyDesire[0], OPTIONS.dailyDesire[4]],
         rejectionResidue: OPTIONS.rejectionResidue[0],
         vibe: VIBES[0].title,
         sightline: SEG_OPTIONS.sightline[1],
         pace: SEG_OPTIONS.pace[1],
+        intimateOpeners: [OPTIONS.intimateOpeners[0], OPTIONS.intimateOpeners[1]],
         spacePrefs: ["面對面與仰臥", "坐姿與椅邊", "站立與牆面支撐"],
         activities: ["貼抱／親吻", "單向手部", "深入插入互動"],
         environments: ["床", "床沿", "沙發", "牆面"],
         adultVoice: OPTIONS.adultVoice[1],
+        adultSpeechFn: [OPTIONS.adultSpeechFn[0], OPTIONS.adultSpeechFn[1]],
+        postFirstUnlock: [OPTIONS.postFirstUnlock[0], OPTIONS.postFirstUnlock[1]],
         protestReaction: OPTIONS.protestReaction[0],
         aftermath: OPTIONS.aftermath[0],
         oocBans: [...DEFAULT_BANS]
@@ -1036,9 +1095,7 @@
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        state = { ...createDefaultState(), ...JSON.parse(saved) };
-      }
+      if (saved) state = { ...createDefaultState(), ...JSON.parse(saved) };
     } catch (e) {}
 
     function saveState() {
@@ -1070,17 +1127,8 @@
         btn.className = "preset-btn";
         btn.innerHTML = `<strong>${p.title}</strong><small>${p.desc}</small>`;
         btn.addEventListener("click", () => {
-          state = {
-            ...state,
-            ...p.data,
-            traits: [...p.data.traits],
-            flaws: [...p.data.flaws],
-            replyStrategy: [...p.data.replyStrategy],
-            dailyDesire: [...p.data.dailyDesire],
-            spacePrefs: [...p.data.spacePrefs],
-            activities: [...p.data.activities],
-            environments: [...p.data.environments]
-          };
+          const clone = JSON.parse(JSON.stringify(p.data));
+          state = { ...state, ...clone };
           syncInputsFromState();
           renderAllControls();
           renderOutput();
@@ -1101,9 +1149,7 @@
         btn.innerHTML = `<strong>${v.title}</strong><small>${v.desc}</small>`;
         btn.addEventListener("click", () => {
           state.vibe = v.title;
-          renderVibes();
-          renderOutput();
-          saveState();
+          renderVibes(); renderOutput(); saveState();
         });
         grid.appendChild(btn);
       });
@@ -1121,9 +1167,7 @@
           btn.textContent = item;
           btn.addEventListener("click", () => {
             state[key] = item;
-            renderSegmented();
-            renderOutput();
-            saveState();
+            renderSegmented(); renderOutput(); saveState();
           });
           grid.appendChild(btn);
         });
@@ -1159,9 +1203,7 @@
               else arr.push(item);
               state[key] = arr;
             }
-            renderAllChips();
-            renderOutput();
-            saveState();
+            renderAllChips(); renderOutput(); saveState();
           });
           wrap.appendChild(btn);
         });
@@ -1189,8 +1231,51 @@
       return (arr && arr.length) ? arr.join("、") : fallback;
     }
 
+    function isWesternWorld(world) {
+      return /西幻|宗教|西洋|古典世家/.test(world || "");
+    }
+
+    function resolveNamePoolKey() {
+      const origin = state.nameOrigin || OPTIONS.nameOrigin[0];
+      if (origin.startsWith("韓國")) return "kr";
+      if (origin.startsWith("日本")) return "jp";
+      if (origin.startsWith("西洋")) return "west";
+      return isWesternWorld(state.world) ? "west" : "kr";
+    }
+
+    function getNamingInstruction() {
+      const origin = state.nameOrigin || OPTIONS.nameOrigin[0];
+      if (origin.startsWith("韓國")) {
+        return "（留空由 AI 命名：請生成自然道地的韓國男性姓名，例：徐道賢、姜時赫、韓泰宇、車鎮宇；嚴禁中式／台式姓名）";
+      }
+      if (origin.startsWith("日本")) {
+        return "（留空由 AI 命名：請生成自然道地的日本男性姓名，例：黑澤蓮、藤原朔、神谷律、宮城柊；嚴禁中式／台式姓名）";
+      }
+      if (origin.startsWith("西洋")) {
+        return "（留空由 AI 命名：請生成像真實外國人的西洋男性中文音譯名，例：卡修斯、朱利安、盧卡斯、塞巴斯蒂安、達米安；純中文呈現、不要附英文拼法，嚴禁中式／台式姓名）";
+      }
+      if (isWesternWorld(state.world)) {
+        return "（留空由 AI 命名：此為西洋／古典世界觀，請生成像真實外國人的西洋男性中文音譯名，例：卡修斯、朱利安、盧卡斯、塞巴斯蒂安、達米安；純中文呈現、不要附英文拼法，嚴禁中式／台式姓名）";
+      }
+      return "（留空由 AI 命名：現代世界觀預設生成自然道地的韓國男性姓名，例：徐道賢、姜時赫、韓泰宇、車鎮宇，亦可改用日本男性姓名如黑澤蓮、藤原朔；嚴禁中式／台式姓名）";
+    }
+
+    function rollRandomName() {
+      const key = resolveNamePoolKey();
+      const pool = NAME_POOLS[key] || NAME_POOLS.kr;
+      let next = pickOne(pool);
+      if (pool.length > 1 && next === state.name.trim()) {
+        next = pickOne(pool.filter(n => n !== next));
+      }
+      state.name = next;
+      saveState();
+      syncAll();
+      const label = key === "kr" ? "韓系" : key === "jp" ? "日系" : "西洋中文音譯";
+      showToast(`已抽出${label}名字：${next}`);
+    }
+
     function buildPromptText() {
-      const nameStr = state.name.trim() || "（請依世界觀與氣質為其命名）";
+      const nameStr = state.name.trim() || getNamingInstruction();
       const ageStr = state.age.trim() || "明確成年（25–33 歲）";
       const roleStr = state.role.trim() || "（請依世界觀補全具體職業與生活重心）";
       const noteStr = state.note.trim();
@@ -1208,15 +1293,20 @@
 - **與玩家初始關係**：${state.relation || "未指定"}
 - **當前階段上限鎖**：${state.stage || "階段二（嚴禁偷跑跳級）"}${noteStr ? `\n- **補充點子與張力**：${noteStr}` : ""}
 
-### 二、體型力學與性格防漂白鎖
+### 二、體型力學、性格反差與防漂白鎖
 - **體型與力量差**：${state.bodyDiff || "和玩家體型接近"}
 - **核心性格底色**：${fmtList(state.traits, "依世界觀設定")}
+- **核心反差屬性**：${fmtList(state.contrasts, "自然反差")}
+- **關係張力光譜**：${state.tensionSpectrum || "純愛安全感系"}
 - **不可漂白的缺點與地雷**：${fmtList(state.flaws, "請設計 2–3 項長篇交往後也不可洗白的真實缺點")}
+- **吃醋方式**：${fmtList(state.jealousyStyle, "依人設自然表現")}
+- **護短與照顧方式**：${fmtList(state.careStyle, "務實照顧")}
 - 請同步補齊他的**生活重心**（工作、朋友、壓力源與不圍著玩家轉的日常習慣）。
 
 ### 三、Dialogue Fingerprint（聲線指紋）
 - **句長與節奏**：${state.sentenceStyle || "自然貼身"}
-- **回應策略**：${fmtList(state.replyStrategy, "依性格自然回應")}
+- **語域與氣質**：${state.register || "自然口語"}
+- **接話策略**：${fmtList(state.replyStrategy, "依性格自然回應")}
 - **稱呼演變表**：${state.addressArc || "依關係演變"}
 - 請附 **5–6 句範例台詞**（涵蓋日常、吃醋、被拒、哄人／嘴硬、親密場景），確保刪掉姓名仍可一眼辨識是他。
 
@@ -1228,12 +1318,14 @@
 - **被玩家拒絕後的 Residue 表現**：${state.rejectionResidue || "尊重行動但保留原本慾望，不逆向洗白"}
 - 明文註記：**慾望強度 ≠ 感情階段 ≠ 關係承諾**；單次衝動或玩家連續試探不可跳級。
 
-### 五、親密氛圍、空間鏡頭與隔天 Aftermath
-- **氛圍基調**：${state.vibe}
-- **視線與推進節奏**：${state.sightline} ／ ${state.pace}
+### 五、親密氛圍、第一次後解鎖與隔天 Aftermath
+- **氛圍基調**：${state.vibe} ｜ **視線與節奏**：${state.sightline} ／ ${state.pace}
+- **親密起手式**：${fmtList(state.intimateOpeners, "依情境自然開始")}
 - **偏好空間與場景**：${fmtList(state.spacePrefs, "自然切換")} ｜ 常玩場景：${fmtList(state.environments, "床／沙發")}
 - **偏好互動項目**：${fmtList(state.activities, "依劇情自然推進")}
-- **親密語域與粗口密度**：${state.adultVoice || "依原本人格繼承"}
+- **粗口／Dirty Talk 密度**：${state.adultVoice || "依原本人格繼承"}
+- **親密語言功能**：${fmtList(state.adultSpeechFn, "依人設自然發聲")}
+- **第一次親密後人格解鎖**：${fmtList(state.postFirstUnlock, "依人設自然加深")}
 - **面對玩家口頭喊「太快了／不要／不行」的反應**：${state.protestReaction || "依人設處理，默認後台隱藏同意且正文不外顯"}
 - **親密後與隔天 Aftermath**：${state.aftermath || "承接身體痕跡、稱呼與未解介意點，絕不出廠重置"}
 - 實戰底線：身體當真的寫（空間與四肢連續、不瞬移不長第三隻手）、體感與尺寸靠實證呈現、尺度一比一接住、不做復讀機。
@@ -1246,18 +1338,21 @@ ${bans}
 
     function buildLiteText() {
       const titleName = state.name.trim() || "本角色";
+      const namingNote = state.name.trim() ? "" : `｜命名規則：${getNamingInstruction().replace(/^（|）$/g, "")}`;
       return `【${titleName}｜純人類角色速貼配置】
-1. 身分與階段：${state.age || "28 歲"}純人類成年人｜${state.role.trim() || state.world}｜初始關係：${state.relation}｜上限鎖：${state.stage}。
-2. 體型與性格：${state.bodyDiff}；核心底色：${fmtList(state.traits, "克制")}；不可漂白缺點：${fmtList(state.flaws, "嘴硬")}。
-3. 聲線指紋：${state.sentenceStyle}；回應：${fmtList(state.replyStrategy, "自然")}；稱呼演變：${state.addressArc}。
-4. 主動與殘留：主動度 ${describeInitiativePct(state.initiativePct)}｜${state.initiative}｜${state.dominance}｜被拒殘留：${state.rejectionResidue}。
-5. 親密氛圍與鏡頭：${state.vibe}｜${state.sightline}｜${state.pace}｜偏好：${fmtList(state.spacePrefs, "自然")}／${fmtList(state.environments, "床")}／${fmtList(state.activities, "親吻")}。
-6. 成人語域與餘波：${state.adultVoice}｜喊太快反應：${state.protestReaction}｜隔天 Aftermath：${state.aftermath}。
-7. 四條實戰底線：身體與衣物空間連續（不瞬移、不長第三隻手）；尺寸與快感寫實證不堆八股詞；尺度一比一接住且不做復讀機；慾望 ≠ 感情跳級，隔天不出廠重置。`;
+1. 身分與階段：${state.age || "28 歲"}純人類成年人｜${state.role.trim() || state.world}${namingNote}｜初始關係：${state.relation}｜上限鎖：${state.stage}。
+2. 體型與反差：${state.bodyDiff}｜底色：${fmtList(state.traits, "克制")}｜反差：${fmtList(state.contrasts, "外冷內黏")}｜光譜：${state.tensionSpectrum}。
+3. 缺點／吃醋／護短：缺點（${fmtList(state.flaws, "嘴硬")}）；吃醋（${fmtList(state.jealousyStyle, "沉默記帳")}）；護短（${fmtList(state.careStyle, "默默收尾")}）。
+4. 聲線指紋：${state.sentenceStyle}｜${state.register}｜接話：${fmtList(state.replyStrategy, "自然")}｜稱呼：${state.addressArc}。
+5. 主動與殘留：主動度 ${describeInitiativePct(state.initiativePct)}｜${state.initiative}｜${state.dominance}｜被拒殘留：${state.rejectionResidue}。
+6. 親密與解鎖：${state.vibe}｜${state.sightline}｜${state.pace}｜起手：${fmtList(state.intimateOpeners, "先親")}｜語域：${state.adultVoice}｜語言功能：${fmtList(state.adultSpeechFn, "哄人")}｜第一次後解鎖：${fmtList(state.postFirstUnlock, "黏度上升")}。
+7. 喊停與餘波：喊太快反應（${state.protestReaction}）｜隔天 Aftermath（${state.aftermath}）。
+8. 四條底線：身體空間與衣物連續、尺寸體感寫實證戒八股、尺度一比一接住不做復讀機、慾望 ≠ 感情跳級且隔天不出廠重置。`;
     }
 
     function buildSkeletonText() {
       const titleName = state.name.trim() || "未命名角色";
+      const skelNameLine = state.name.trim() || getNamingInstruction();
       const ageStr = state.age.trim() || "28 歲（純人類、明確成年）";
       const roleStr = state.role.trim() || "待填職業／身分";
       const bans = (state.oocBans && state.oocBans.length)
@@ -1267,7 +1362,7 @@ ${bans}
       return `# ${titleName}｜完整角色卡骨架（純人類防跑歪版）
 
 ## 1. 基本檔案與身分定位
-- **姓名**：${titleName}
+- **姓名**：${skelNameLine}
 - **年齡與種族**：${ageStr}（純人類、明確成年）
 - **職業／身分**：${roleStr}
 - **世界觀**：${state.world || "待填"}
@@ -1275,13 +1370,18 @@ ${bans}
 - **體型與力量差**：${state.bodyDiff || "和玩家體型接近"}
 - **日常重心與補充設定**：${state.note.trim() || "（補填工作、朋友圈、生活習慣與核心執念）"}
 
-## 2. 性格底色與防漂白鎖
+## 2. 性格底色、反差與防漂白鎖
 - **核心性格**：${fmtList(state.traits, "待填")}
+- **反差屬性**：${fmtList(state.contrasts, "待填")}
+- **關係張力光譜**：${state.tensionSpectrum || "待填"}
 - **不可漂白缺點**：${fmtList(state.flaws, "待填")}
+- **吃醋方式**：${fmtList(state.jealousyStyle, "待填")}
+- **護短照顧**：${fmtList(state.careStyle, "待填")}
 
 ## 3. Dialogue Fingerprint（聲線指紋）
 - **句長與節奏**：${state.sentenceStyle || "待填"}
-- **回應策略**：${fmtList(state.replyStrategy, "待填")}
+- **語域與氣質**：${state.register || "待填"}
+- **接話策略**：${fmtList(state.replyStrategy, "待填")}
 - **稱呼演變**：${state.addressArc || "待填"}
 - **代表台詞**：（待補 5 句不同情境原聲台詞）
 
@@ -1296,11 +1396,12 @@ ${bans}
 - **當前階段**：${state.stage || "待填"}
 - **鐵律**：慾望強度 ≠ 感情階段 ≠ 關係承諾；不得因累計小主動或玩家連續試探偷渡升階。
 
-## 6. 親密氛圍、空間偏好與隔天 Aftermath
-- **氛圍基調**：${state.vibe}
-- **視線與節奏**：${state.sightline} ／ ${state.pace}
+## 6. 親密氛圍、第一次後解鎖與隔天 Aftermath
+- **氛圍基調**：${state.vibe} ｜ **視線與節奏**：${state.sightline} ／ ${state.pace}
+- **親密起手式**：${fmtList(state.intimateOpeners, "待填")}
 - **偏好空間／場景／互動**：${fmtList(state.spacePrefs, "待填")} ｜ ${fmtList(state.environments, "待填")} ｜ ${fmtList(state.activities, "待填")}
-- **親密語域與粗口密度**：${state.adultVoice || "待填"}
+- **粗口與語域**：${state.adultVoice || "待填"} ｜ **語言功能**：${fmtList(state.adultSpeechFn, "待填")}
+- **第一次親密後解鎖**：${fmtList(state.postFirstUnlock, "待填")}
 - **口頭喊「太快了／不要」反應**：${state.protestReaction || "待填"}
 - **隔天 Aftermath 繼承**：${state.aftermath || "待填"}
 
@@ -1309,7 +1410,7 @@ ${bans}`;
     }
 
     function countSelected() {
-      let c = 3; // vibe, sightline, pace
+      let c = 3;
       Object.keys(OPTIONS).forEach(k => {
         const v = state[k];
         if (Array.isArray(v)) c += v.length;
@@ -1358,7 +1459,7 @@ ${bans}`;
         document.execCommand("copy");
         showToast("已複製到剪貼簿，直接貼給 AI 即可");
       } catch (e) {
-        showToast("請手動全選右側內容複製");
+        showToast("請手動全選預覽內容複製");
       }
       document.body.removeChild(ta);
     }
@@ -1392,8 +1493,13 @@ ${bans}`;
       state.stage = pickOne(OPTIONS.stage);
       state.bodyDiff = pickOne(OPTIONS.bodyDiff);
       state.traits = pickMany(OPTIONS.traits, 2, 3);
+      state.contrasts = pickMany(OPTIONS.contrasts, 1, 2);
+      state.tensionSpectrum = pickOne(OPTIONS.tensionSpectrum);
       state.flaws = pickMany(OPTIONS.flaws, 2, 2);
+      state.jealousyStyle = pickMany(OPTIONS.jealousyStyle, 1, 2);
+      state.careStyle = pickMany(OPTIONS.careStyle, 1, 2);
       state.sentenceStyle = pickOne(OPTIONS.sentenceStyle);
+      state.register = pickOne(OPTIONS.register);
       state.replyStrategy = pickMany(OPTIONS.replyStrategy, 2, 2);
       state.addressArc = pickOne(OPTIONS.addressArc);
       state.initiativePct = 30 + Math.floor(Math.random() * 14) * 5;
@@ -1404,10 +1510,13 @@ ${bans}`;
       state.vibe = pickOne(VIBES).title;
       state.sightline = pickOne(SEG_OPTIONS.sightline);
       state.pace = pickOne(SEG_OPTIONS.pace);
+      state.intimateOpeners = pickMany(OPTIONS.intimateOpeners, 2, 3);
       state.spacePrefs = pickMany(OPTIONS.spacePrefs, 2, 4);
       state.activities = pickMany(OPTIONS.activities, 3, 5);
       state.environments = pickMany(OPTIONS.environments, 3, 5);
       state.adultVoice = pickOne(OPTIONS.adultVoice);
+      state.adultSpeechFn = pickMany(OPTIONS.adultSpeechFn, 2, 3);
+      state.postFirstUnlock = pickMany(OPTIONS.postFirstUnlock, 2, 3);
       state.protestReaction = pickOne(OPTIONS.protestReaction);
       state.aftermath = pickOne(OPTIONS.aftermath);
       state.oocBans = [...DEFAULT_BANS];
@@ -1448,8 +1557,13 @@ ${bans}`;
     document.getElementById("tabSkeleton").addEventListener("click", () => { state.mode = "skeleton"; renderOutput(); saveState(); });
     document.getElementById("btnCopyTop").addEventListener("click", copyOutput);
     document.getElementById("btnCopyBottom").addEventListener("click", copyOutput);
+    document.getElementById("btnCopyMobile").addEventListener("click", copyOutput);
+    document.getElementById("btnJumpOutput").addEventListener("click", () => {
+      document.getElementById("outputPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     document.getElementById("btnDownload").addEventListener("click", downloadMd);
     document.getElementById("btnRandom").addEventListener("click", randomize);
+    document.getElementById("btnRollName").addEventListener("click", rollRandomName);
     document.getElementById("btnReset").addEventListener("click", resetAll);
 
     // Init
