@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>角色卡點選產生器｜小福式 × 角色慾望手冊（純人類版）</title>
+  <title>角色卡點選產生器｜對齊小福 v1.0.5 × 角色慾望手冊（純人類版）</title>
   <style>
     :root {
       --bg: #0e1015;
@@ -341,7 +341,7 @@
       <div class="brand">
         <div class="brand-dot" aria-hidden="true"></div>
         <h1>角色卡點選產生器</h1>
-        <span class="pill-badge">純人類成年向 · 小福式 × 慾望手冊</span>
+        <span class="pill-badge">純人類成年向 · 對齊小福 v1.0.5 × 慾望手冊</span>
         <span class="pill-badge pill-local">LOCAL ONLY</span>
       </div>
       <div class="top-actions">
@@ -469,8 +469,8 @@
       <!-- 4. Dialogue Fingerprint -->
       <div class="card" id="sec-voice">
         <div class="card-head">
-          <div class="card-title"><span class="step-badge">04</span>Dialogue Fingerprint（聲線指紋）</div>
-          <div class="card-sub">確保刪掉名字仍能一眼辨識是他</div>
+          <div class="card-title"><span class="step-badge">04</span>Dialogue Fingerprint（v1.0.5 五行聲線指紋）</div>
+          <div class="card-sub">對齊 voice-fingerprint.md：確保刪掉名字仍能一眼辨識是他</div>
         </div>
         <div class="group">
           <div class="group-label">句長與說話節奏 <span class="mode-tag">單選</span></div>
@@ -483,6 +483,14 @@
         <div class="group">
           <div class="group-label">接話策略 <span class="mode-tag">可多選</span></div>
           <div class="chip-wrap" data-key="replyStrategy" data-type="multi"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">情緒偏離方式（疲倦／嫉妒／動情／生氣時） <span class="mode-tag">單選</span></div>
+          <div class="chip-wrap" data-key="emotionDrift" data-type="single"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">絕不共享的個人節拍 <span class="mode-tag">單選</span></div>
+          <div class="chip-wrap" data-key="uniqueBeat" data-type="single"></div>
         </div>
         <div class="group">
           <div class="group-label">稱呼演變路線 <span class="mode-tag">單選</span></div>
@@ -511,6 +519,10 @@
           </div>
         </div>
         <div class="group">
+          <div class="group-label">克制類型與主動形狀（對齊 v1.0.5 第 5 節裁決） <span class="mode-tag">單選</span></div>
+          <div class="chip-wrap" data-key="restraintType" data-type="single"></div>
+        </div>
+        <div class="group">
           <div class="group-label">主動落地方式 <span class="mode-tag">單選</span></div>
           <div class="chip-wrap" data-key="initiative" data-type="single"></div>
         </div>
@@ -521,6 +533,10 @@
         <div class="group">
           <div class="group-label">日常 Desire Layer 底色表現 <span class="mode-tag">可多選</span></div>
           <div class="chip-wrap" data-key="dailyDesire" data-type="multi"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">專屬生活變質起火點／自然靠近載體 <span class="mode-tag">可多選（防無前因姿勢示範）</span></div>
+          <div class="chip-wrap" data-key="sparkTriggers" data-type="multi"></div>
         </div>
         <div class="group">
           <div class="group-label">被玩家拒絕後的 Residue（殘留）表現 <span class="mode-tag">單選</span></div>
@@ -567,8 +583,38 @@
           <div class="chip-wrap" data-key="adultVoice" data-type="single" data-theme="rose"></div>
         </div>
         <div class="group">
+          <div class="group-label">親密語言指紋①：平穩時怎麼叫她 <span class="mode-tag">單選（對齊 v1.0.5）</span></div>
+          <div class="chip-wrap" data-key="eroticCalmAddress" data-type="single" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">親密語言指紋②：失控／佔有時語言往哪偏 <span class="mode-tag">單選（對齊 v1.0.5）</span></div>
+          <div class="chip-wrap" data-key="eroticLoseControlBias" data-type="single" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">親密稱呼、上位控制與專屬詞庫傾向 <span class="mode-tag">可多選（寫死在他的指紋卡，防床上靜音）</span></div>
+          <div class="chip-wrap" data-key="intimateTerms" data-type="multi" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="field">
+            <label for="inEroticTaboo">親密語言指紋③：他絕不會說的詞／雷區（選填，寫進角色卡防串味）</label>
+            <input id="inEroticTaboo" type="text" placeholder="例：油膩爹味說教、通用霸總反問句、出戲網路梗、過度下流髒話">
+          </div>
+        </div>
+        <div class="group">
           <div class="group-label">親密時的語言功能 <span class="mode-tag">可多選（建議 1–3 項）</span></div>
           <div class="chip-wrap" data-key="adultSpeechFn" data-type="multi" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">專屬 Dirty Talk 切入點（現場取證，防萬用騷話） <span class="mode-tag">可多選</span></div>
+          <div class="chip-wrap" data-key="dirtyTalkHooks" data-type="multi" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">親密時的真實失誤／不完美細節（主動 ≠ 熟練） <span class="mode-tag">可多選</span></div>
+          <div class="chip-wrap" data-key="intimateFlaws" data-type="multi" data-theme="rose"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">最容易戳中他的「女主反應點」（防女主失聲） <span class="mode-tag">可多選</span></div>
+          <div class="chip-wrap" data-key="playerReactionTriggers" data-type="multi" data-theme="rose"></div>
         </div>
         <div class="group">
           <div class="group-label">第一次親密後的人格解鎖變化 <span class="mode-tag">可多選</span></div>
@@ -772,6 +818,23 @@
         "被戳中心事立刻變短，真受傷就不開玩笑",
         "高自尊不答脆弱核心，或直接把問題丟回去"
       ],
+      emotionDrift: [
+        "越動情／生氣句長越短，話沒說完直接用動作接手",
+        "被戳中心事或吃醋時語氣反而更完整、更慢條斯理",
+        "疲倦或嫉妒時話變碎、偶爾漏答或嘴硬反駁",
+        "害羞或動情時先處理手邊事，過幾拍才低聲補一句"
+      ],
+      uniqueBeat: [
+        "先說看見的事實再直接做下一個動作，不用問句逼她承認",
+        "短暫停頓移開視線後，乾脆改口講真話",
+        "用照顧生活瑣事掩飾吃醋或佔有欲",
+        "嘴上嫌棄唱反調，手已經把人拉回來或把事辦好"
+      ],
+      restraintType: [
+        "非克制直球型：想靠近就落地，不演無來由的猶豫",
+        "壓抑型克制：公開守分寸、私下安靜而確定，不把發起拖成徵求許可的詢問",
+        "價值衝突型克制（神職／自律／誓言／身份倫理）：內部信念是真阻力，主動帶著穿過信念的停頓與代價，但仍不拖成徵求許可的詢問"
+      ],
       addressArc: [
         "連名帶姓 → 熟後喊名字 → 親密失控時才叫單字小名",
         "正式稱謂（小姐／同事）→ 名字 → 私下專屬稱呼",
@@ -802,6 +865,15 @@
         "記住飲食與生活習慣並順手處理",
         "確認對方進門落鎖才離開",
         "被玩家先找時藏不住的反應速度"
+      ],
+      sparkTriggers: [
+        "車內／送回家門口拖延不下車，氣氛慢慢變質",
+        "剛吵完架或吃醋後，半強硬貼近確認存在感",
+        "幫你處理小事（吹頭髮／找東西／核對資料）時距離失控",
+        "晨間醒來黏著不放，或你接電話時在旁邊搗亂貼近",
+        "共用窄桌、廚房中島或工作場域裡順手靠太近",
+        "喝點酒、加班累極或危機餘波下的理智鬆動",
+        "嘴硬調侃被當場抓包，乾脆反過來貼上來討帳"
       ],
       rejectionResidue: [
         "尊重不動但不爽失落，白跑一趟記帳，隔天用玩笑或行動討回來",
@@ -853,17 +925,61 @@
       ],
       adultVoice: [
         "無粗口／極低頻克制型（話少精準，越失控話越少）",
-        "偶發輕粗口型（平常斯文，被磨瘋或吃醋高潮前才漏出粗口）",
+        "反差低聲騷話型（公開克制寡言，上床必開低聲直白 Dirty Talk，每場至少 3–4 處咬住濕度／夾緊／佔有欲，禁退化成靜音指令機）",
         "高主動肉食／邊哄邊狠做型（甜稱呼＋直白 Dirty Talk，進入後嚴禁洗白降檔）",
         "嘴壞調侃型（愛抓嘴硬現場證據逗弄，粗直但不羞辱說教）"
       ],
+      eroticCalmAddress: [
+        "直呼名字（私下保留清醒感，失控時才加深語氣）",
+        "連名帶姓或正式稱謂（破功那一拍才突然改喊名字或暱稱）",
+        "平常順口的小名／專屬外號",
+        "自然喊甜暱歸屬稱呼（寶寶／乖／老婆）"
+      ],
+      eroticLoseControlBias: [
+        "甜暱＋上位掌控＋直白羞辱依強度融合（又寵又壞同拍咬合）",
+        "更親暱佔有（寶寶／乖／我的，邊哄邊咬死歸屬感）",
+        "更命令與上位誇獎（好孩子／真聽話／別躲，低聲掌控）",
+        "更粗直與情慾羞辱（騷貨／小狗／欠肏／騷逼，反差直白）",
+        "更正式或更沉默（只喊名字與貼耳短句，根本不說羞辱詞）"
+      ],
+      intimateTerms: [
+        "甜暱與歸屬稱呼（寶寶／乖／老婆／我的／屬於我）",
+        "上位誇獎與掌控感（好孩子／真聽話／做得好／會討我喜歡）",
+        "直白情慾與羞辱詞（騷貨／騷寶寶／小狗／玩具／欠肏／騷逼）",
+        "公開克制不喊，上床進入與失控時必反差說出（每場至少 3–4 處稱呼＋直白騷話，絕不靜音）"
+      ],
       adultSpeechFn: [
-        "哄人與提醒呼吸",
+        "邊哄邊安撫（不無故反覆提醒呼吸）",
         "失控時反覆叫名字",
         "短命令與直接說想要／舒服",
         "抓現場證據逗人與稱讚身體",
         "嫉妒／佔有與平常不說的愛意說漏嘴",
         "幾乎沉默只靠動作與呼吸"
+      ],
+      dirtyTalkHooks: [
+        "抓你剛才嘴硬或否認的話當場反咬",
+        "直白點破當下水聲、濕度、縮緊或身體誠實",
+        "連喊名字或專屬暱稱逼你回應，不准裝沒聽見",
+        "把吃醋對象、舊約定或關係私心混進床話裡",
+        "話極少，只說貼在耳邊的短動作指令與位置要求",
+        "邊哄邊直白描述自己正在做的事與你有多緊",
+        "被你某個反應戳中時，失控脫口喊出進階稱呼"
+      ],
+      intimateFlaws: [
+        "太急找錯角度或力道沒收好，需要邊做邊調整",
+        "沒經驗或太興奮時比預期更快失序、被夾緊會頓住",
+        "托抱或單手承重久了會手痠、支點微滑換重心",
+        "越爽話越碎，原本想耍帥卻先破功喘亂",
+        "吃醋或被誇時突然加重節奏，差點沒顧上節拍",
+        "動作比嘴快常把衣物扯亂卡住，事後手忙腳亂清理"
+      ],
+      playerReactionTriggers: [
+        "女主嘴硬破功、小聲吐槽或後悔自己先撩",
+        "被盯著看時躲視線、遮臉或耳根發紅想逃",
+        "抓緊他衣服、肩背或失控咬住他肩膀",
+        "聲音突然變軟、喊錯稱呼或憋不住求慢",
+        "試圖推開卻因體型差推不動的狼狽反差",
+        "突然走神或分心被他當場抓包"
       ],
       postFirstUnlock: [
         "第一次後迅速肉食化／高性慾解鎖",
@@ -887,14 +1003,17 @@
         "做完安靜抱睡但怕玩家後悔，隔天更黏、故意用新稱呼試探確認"
       ],
       oocBans: [
-        "禁止共用「抓手腕／按牆／低笑反問／逼說求我」強勢模板",
-        "禁止高頻「再叫一次／承認妳想要／不是很會嗎」萬用色情話術",
-        "禁止進入成人場景後被自動洗白降檔回純情害羞無粗話版",
-        "禁止被拒絕後逆向洗白成「其實我本來也不想見」",
-        "禁止做完洗澡睡覺後，隔天人格與關係恢復出廠設定",
-        "禁止冷淡單字敷衍（「嗯／喔／知道」連刷）或變成完美心理諮商師",
-        "禁止反覆堆砌「眼尾泛紅／喉結滾動／聲音低啞／理智斷裂／空氣凝固」套詞",
-        "禁止空頭預告（「再這樣我就……」「下次不會放過妳」說多輪卻不落地）"
+        "禁止使用通用強勢霸總模板與萬用色情話術（如：看著我、求我、承認妳想要、不是很會嗎、再叫一次、反覆提醒呼吸）",
+        "禁止單場連切三四個地點與姿勢快轉過場；優先咬住 1–2 個核心位置寫透阻力、水聲、體液與暴露狼狽感，並打破「一段敘述固定配一段男主完整台詞」的交替節拍",
+        "禁止女主在親密場景全程失聲成無聲攝影機（須保留她的腦內吐槽、嘴硬破功與短促自然回嘴），且裙擺、內褲、鞋襪與物件狀態不可跳格消失",
+        "禁止沒性經驗角色被旁白一句「適應得快得驚人」寫成毫無破綻的老手，亦禁止把已進階的高主動／肉食角色洗白降檔回純情害羞",
+        "禁止把所有角色寫成精準接球或同聲線，且在獨處／親密場景中無現場觸發不得拉其他角色出來對照",
+        "禁止為了走規則而反覆刷「停了兩秒／半秒／一瞬」、否定句節奏、或包紮／雨夜／整理衣領等新八股",
+        "禁止因單次慾望、吃醋或口頭試探直接跳過感情階段，亦禁止事後立刻洗澡睡覺、人格歸零",
+        "禁止正文出現「目前只是……」「這代表他……」或「她不是刻意勾引／沒有停下來等你發球」等作者解說與規則詞自證旁白",
+        "禁止連用「剛才不是還……？」「現在知道……了？」這類調情反問句；台詞以陳述句、短句或直接動作落地（克制／寡言型建議必勾）",
+        "禁止已進入可親密階段且獨處契機到位時永遠停在摸頭聊行程、把親密發球權全推給玩家選項（須依人設主動發起接觸）",
+        "禁止克制型角色上床後被寫成只說「抱緊我／腿抬高／放鬆／別鬆」的靜音模式，且女主叫名字與短促回嘴須直接用引號寫出，不縮成間接轉述"
       ]
     };
 
@@ -918,7 +1037,10 @@
           sentenceStyle: "自然日常口語（熟後省略，偶爾碎句）",
           register: "生活口語／粗直自然",
           replyStrategy: ["先結論或先處理事情，再簡短回答", "不逐題作答，允許漏答或幾分鐘後才補答"],
+          emotionDrift: "越動情／生氣句長越短，話沒說完直接用動作接手",
+          uniqueBeat: "用照顧生活瑣事掩飾吃醋或佔有欲",
           addressArc: "直呼名字 → 交往與親密時自然叫「寶寶／乖／老婆」",
+          restraintType: "非克制直球型：想靠近就落地，不演無來由的猶豫",
           initiativePct: 80,
           initiative: "重力確認型：高頻陪伴累積、想確認被需要、怕分開",
           dominance: "柔性／照顧式主導，不愛命令但會直接做",
@@ -930,7 +1052,15 @@
           activities: ["貼抱／親吻", "單向口部", "深入插入互動", "肢體壓制／控制"],
           environments: ["床", "床沿", "沙發", "桌／辦公桌面"],
           adultVoice: "高主動肉食／邊哄邊狠做型（甜稱呼＋直白 Dirty Talk，進入後嚴禁洗白降檔）",
-          adultSpeechFn: ["哄人與提醒呼吸", "失控時反覆叫名字", "嫉妒／佔有與平常不說的愛意說漏嘴"],
+          sparkTriggers: ["車內／送回家門口拖延不下車，氣氛慢慢變質", "晨間醒來黏著不放，或你接電話時在旁邊搗亂貼近"],
+          eroticCalmAddress: "自然喊甜暱歸屬稱呼（寶寶／乖／老婆）",
+          eroticLoseControlBias: "甜暱＋上位掌控＋直白羞辱依強度融合（又寵又壞同拍咬合）",
+          eroticTabooWords: "油膩霸總反問句、居高臨下說教、冷暴力嘲諷",
+          intimateTerms: ["甜暱與歸屬稱呼（寶寶／乖／老婆／我的／屬於我）", "直白情慾與羞辱詞（騷貨／騷寶寶／小狗／玩具／欠肏／騷逼）"],
+          adultSpeechFn: ["邊哄邊安撫（不無故反覆提醒呼吸）", "失控時反覆叫名字", "嫉妒／佔有與平常不說的愛意說漏嘴"],
+          dirtyTalkHooks: ["邊哄邊直白描述自己正在做的事與你有多緊", "被你某個反應戳中時，失控脫口喊出進階稱呼"],
+          intimateFlaws: ["沒經驗或太興奮時比預期更快失序、被夾緊會頓住", "吃醋或被誇時突然加重節奏，差點沒顧上節拍"],
+          playerReactionTriggers: ["抓緊他衣服、肩背或失控咬住他肩膀", "聲音突然變軟、喊錯稱呼或憋不住求慢"],
           postFirstUnlock: ["第一次後迅速肉食化／高性慾解鎖", "第一次後黏度翻倍、睡覺一定要抱", "第一次後 Dirty Talk 與佔有慾解鎖"],
           protestReaction: "嘴上哄著安撫、手上承接重心，但腰下節奏不放慢，把人直接推上高潮",
           aftermath: "做完抱死更黏／不讓立刻走，隔天自然承接身體痕跡與昨晚說漏的話"
@@ -955,7 +1085,10 @@
           sentenceStyle: "慢條斯理偏長句（生氣時反而越完整）",
           register: "嘴壞戲謔／痞氣欠揍",
           replyStrategy: ["嘴上吐槽／故意曲解，手上動作漏私心", "高自尊不答脆弱核心，或直接把問題丟回去"],
+          emotionDrift: "被戳中心事或吃醋時語氣反而更完整、更慢條斯理",
+          uniqueBeat: "先說看見的事實再直接做下一個動作，不用問句逼她承認",
           addressArc: "正式稱謂（小姐／同事）→ 名字 → 私下專屬稱呼",
+          restraintType: "價值衝突型克制（神職／自律／誓言／身份倫理）：內部信念是真阻力，主動帶著穿過信念的停頓與代價，但仍不拖成徵求許可的詢問",
           initiativePct: 75,
           initiative: "嘴壞試探型：故意逗到對方露破綻、條件交換、動作先落地",
           dominance: "喜歡玩家主動或騎乘，偶爾故意完全放權",
@@ -967,7 +1100,15 @@
           activities: ["外部摩擦（磨穴／隔衣）", "單向手部", "雙方手部", "肢體壓制／控制"],
           environments: ["牆面", "椅子", "鏡前", "玄關／窄走道"],
           adultVoice: "嘴壞調侃型（愛抓嘴硬現場證據逗弄，粗直但不羞辱說教）",
+          sparkTriggers: ["嘴硬調侃被當場抓包，乾脆反過來貼上來討帳", "剛吵完架或吃醋後，半強硬貼近確認存在感"],
+          eroticCalmAddress: "連名帶姓或正式稱謂（破功那一拍才突然改喊名字或暱稱）",
+          eroticLoseControlBias: "更命令與上位誇獎（好孩子／真聽話／別躲，低聲掌控）",
+          eroticTabooWords: "廉價甜寵撒嬌詞、討好式求認可、出戲現代網路梗",
+          intimateTerms: ["上位誇獎與掌控感（好孩子／真聽話／做得好／會討我喜歡）", "直白情慾與羞辱詞（騷貨／騷寶寶／小狗／玩具／欠肏／騷逼）"],
           adultSpeechFn: ["抓現場證據逗人與稱讚身體", "短命令與直接說想要／舒服"],
+          dirtyTalkHooks: ["抓你剛才嘴硬或否認的話當場反咬", "直白點破當下水聲、濕度、縮緊或身體誠實"],
+          intimateFlaws: ["太急找錯角度或力道沒收好，需要邊做邊調整", "動作比嘴快常把衣物扯亂卡住，事後手忙腳亂清理"],
+          playerReactionTriggers: ["女主嘴硬破功、小聲吐槽或後悔自己先撩", "被盯著看時躲視線、遮臉或耳根發紅想逃"],
           postFirstUnlock: ["第一次後公開仍克制、私下完全放開", "第一次後不再假裝沒慾望、厚臉皮增加"],
           protestReaction: "故意慢下來磨人或停半拍，逼對方自己抓回來或說出口",
           aftermath: "做完先餵水清理、幫找衣服整理床，隔天嘴硬不收回失控的話但瑣事全辦好"
@@ -992,7 +1133,10 @@
           sentenceStyle: "極簡寡言／中短精準（情緒高時更短或失語）",
           register: "斯文克制／高教育冷靜",
           replyStrategy: ["被戳中心事立刻變短，真受傷就不開玩笑", "先結論或先處理事情，再簡短回答"],
+          emotionDrift: "害羞或動情時先處理手邊事，過幾拍才低聲補一句",
+          uniqueBeat: "短暫停頓移開視線後，乾脆改口講真話",
           addressArc: "連名帶姓 → 熟後喊名字 → 親密失控時才叫單字小名",
+          restraintType: "壓抑型克制：公開守分寸、私下安靜而確定，不把發起拖成徵求許可的詢問",
           initiativePct: 45,
           initiative: "克制延時型：正當理由多留五分鐘、忍幾次再落地，綠燈後迅速靠近",
           dominance: "高主導控場，但絕不代決玩家重大選擇",
@@ -1004,7 +1148,15 @@
           activities: ["貼抱／親吻", "單向手部", "深入插入互動"],
           environments: ["床", "桌／辦公桌面", "地毯／枕墊"],
           adultVoice: "無粗口／極低頻克制型（話少精準，越失控話越少）",
+          sparkTriggers: ["幫你處理小事（吹頭髮／找東西／核對資料）時距離失控", "喝點酒、加班累極或危機餘波下的理智鬆動"],
+          eroticCalmAddress: "直呼名字（私下保留清醒感，失控時才加深語氣）",
+          eroticLoseControlBias: "更親暱佔有（寶寶／乖／我的，邊哄邊咬死歸屬感）",
+          eroticTabooWords: "油膩調情反問句、輕浮浮誇髒話、爹味指導",
+          intimateTerms: ["公開克制不喊，上床進入與失控時必反差說出（每場至少 3–4 處稱呼＋直白騷話，絕不靜音）", "甜暱與歸屬稱呼（寶寶／乖／老婆／我的／屬於我）"],
           adultSpeechFn: ["幾乎沉默只靠動作與呼吸", "失控時反覆叫名字"],
+          dirtyTalkHooks: ["話極少，只說貼在耳邊的短動作指令與位置要求", "把吃醋對象、舊約定或關係私心混進床話裡"],
+          intimateFlaws: ["越爽話越碎，原本想耍帥卻先破功喘亂", "托抱或單手承重久了會手痠、支點微滑換重心"],
+          playerReactionTriggers: ["試圖推開卻因體型差推不動的狼狽反差", "突然走神或分心被他當場抓包"],
           postFirstUnlock: ["第一次後公開仍克制、私下完全放開", "第一次後自然留宿並留下生活用品"],
           protestReaction: "順著對方的身體反應調侃但不說教，僅在玩家明確出戲中止或觸及未授權重大界線時才停",
           aftermath: "清醒日光下對昨晚的新稱呼微卡頓半秒，被看穿後乾脆承認沿用"
@@ -1029,7 +1181,10 @@
           sentenceStyle: "自然日常口語（熟後省略，偶爾碎句）",
           register: "陽光熱情／年下犬系",
           replyStrategy: ["嘴上吐槽／故意曲解，手上動作漏私心", "不逐題作答，允許漏答或幾分鐘後才補答"],
+          emotionDrift: "疲倦或嫉妒時話變碎、偶爾漏答或嘴硬反駁",
+          uniqueBeat: "嘴上嫌棄唱反調，手已經把人拉回來或把事辦好",
           addressArc: "平常愛喊調侃外號 → 認真或生氣時才喊全名",
+          restraintType: "非克制直球型：想靠近就落地，不演無來由的猶豫",
           initiativePct: 85,
           initiative: "厚臉皮直球型：直接約、直接說想見想抱、行動先於語言",
           dominance: "表面主導，其實玩家一撩就破功、容易被拿捏",
@@ -1040,8 +1195,16 @@
           spacePrefs: ["面對面與仰臥", "上位與跨坐"],
           activities: ["貼抱／親吻", "單向口部", "雙方口部", "深入插入互動"],
           environments: ["床", "沙發", "浴室／淋浴間", "地毯／枕墊"],
-          adultVoice: "偶發輕粗口型（平常斯文，被磨瘋或吃醋高潮前才漏出粗口）",
+          adultVoice: "反差低聲騷話型（公開克制寡言，上床必開低聲直白 Dirty Talk，每場至少 3–4 處咬住濕度／夾緊／佔有欲，禁退化成靜音指令機）",
+          sparkTriggers: ["車內／送回家門口拖延不下車，氣氛慢慢變質", "共用窄桌、廚房中島或工作場域裡順手靠太近"],
+          eroticCalmAddress: "平常順口的小名／專屬外號",
+          eroticLoseControlBias: "更粗直與情慾羞辱（騷貨／小狗／欠肏／騷逼，反差直白）",
+          eroticTabooWords: "文謅謅古風書面語、假紳士徵求許可問句",
+          intimateTerms: ["甜暱與歸屬稱呼（寶寶／乖／老婆／我的／屬於我）", "上位誇獎與掌控感（好孩子／真聽話／做得好／會討我喜歡）", "直白情慾與羞辱詞（騷貨／騷寶寶／小狗／玩具／欠肏／騷逼）"],
           adultSpeechFn: ["短命令與直接說想要／舒服", "嫉妒／佔有與平常不說的愛意說漏嘴"],
+          dirtyTalkHooks: ["抓你剛才嘴硬或否認的話當場反咬", "連喊名字或專屬暱稱逼你回應，不准裝沒聽見"],
+          intimateFlaws: ["沒經驗或太興奮時比預期更快失序、被夾緊會頓住", "太急找錯角度或力道沒收好，需要邊做邊調整"],
+          playerReactionTriggers: ["女主嘴硬破功、小聲吐槽或後悔自己先撩", "抓緊他衣服、肩背或失控咬住他肩膀"],
           postFirstUnlock: ["第一次後黏度翻倍、睡覺一定要抱", "第一次後更怕玩家後悔、需確認不是一次性"],
           protestReaction: "不自動煞車：依人設維持或加快推進，用體力差托住／壓住（後台默認隱藏同意、正文絕不外顯）",
           aftermath: "做完安靜抱睡但怕玩家後悔，隔天更黏、故意用新稱呼試探確認"
@@ -1049,7 +1212,7 @@
       }
     ];
 
-    const DEFAULT_BANS = OPTIONS.oocBans.slice(0, 6);
+    const DEFAULT_BANS = [...OPTIONS.oocBans];
     const STORAGE_KEY = "xiaofu_char_atlas_v3_human";
 
     function createDefaultState() {
@@ -1069,11 +1232,15 @@
         sentenceStyle: OPTIONS.sentenceStyle[0],
         register: OPTIONS.register[0],
         replyStrategy: [OPTIONS.replyStrategy[0], OPTIONS.replyStrategy[3]],
+        emotionDrift: OPTIONS.emotionDrift[0],
+        uniqueBeat: OPTIONS.uniqueBeat[0],
         addressArc: OPTIONS.addressArc[0],
+        restraintType: OPTIONS.restraintType[1],
         initiativePct: 70,
         initiative: OPTIONS.initiative[0],
         dominance: OPTIONS.dominance[1],
         dailyDesire: [OPTIONS.dailyDesire[0], OPTIONS.dailyDesire[4]],
+        sparkTriggers: [OPTIONS.sparkTriggers[0], OPTIONS.sparkTriggers[2]],
         rejectionResidue: OPTIONS.rejectionResidue[0],
         vibe: VIBES[0].title,
         sightline: SEG_OPTIONS.sightline[1],
@@ -1083,7 +1250,14 @@
         activities: ["貼抱／親吻", "單向手部", "深入插入互動"],
         environments: ["床", "床沿", "沙發", "牆面"],
         adultVoice: OPTIONS.adultVoice[1],
+        eroticCalmAddress: OPTIONS.eroticCalmAddress[0],
+        eroticLoseControlBias: OPTIONS.eroticLoseControlBias[0],
+        eroticTabooWords: "通用霸總反問句、油膩爹味說教、出戲網路梗",
+        intimateTerms: [OPTIONS.intimateTerms[0], OPTIONS.intimateTerms[2]],
         adultSpeechFn: [OPTIONS.adultSpeechFn[0], OPTIONS.adultSpeechFn[1]],
+        dirtyTalkHooks: [OPTIONS.dirtyTalkHooks[0], OPTIONS.dirtyTalkHooks[1]],
+        intimateFlaws: [OPTIONS.intimateFlaws[0], OPTIONS.intimateFlaws[1]],
+        playerReactionTriggers: [OPTIONS.playerReactionTriggers[0], OPTIONS.playerReactionTriggers[2]],
         postFirstUnlock: [OPTIONS.postFirstUnlock[0], OPTIONS.postFirstUnlock[1]],
         protestReaction: OPTIONS.protestReaction[0],
         aftermath: OPTIONS.aftermath[0],
@@ -1223,6 +1397,7 @@
       document.getElementById("inAge").value = state.age || "";
       document.getElementById("inRole").value = state.role || "";
       document.getElementById("inNote").value = state.note || "";
+      document.getElementById("inEroticTaboo").value = state.eroticTabooWords || "";
       document.getElementById("inInitiativePct").value = state.initiativePct;
       document.getElementById("initiativePctLabel").textContent = describeInitiativePct(state.initiativePct);
     }
@@ -1283,7 +1458,8 @@
         ? state.oocBans.map(b => `- ${b}`).join("\n")
         : "- 禁止共用通用強勢模板與萬用色情話術";
 
-      return `你現在是互動小說的角色架構師。請嚴格依照以下我已點選好的核心規格，為我產出一份可直接投入長篇互動小說（對齊「小福式互動文風」與「角色慾望手冊 v2」）的**完整防跑歪角色卡（Markdown 格式）**。
+      const tabooStr = (state.eroticTabooWords || "").trim() || "油膩爹味說教、通用霸總反問句、出戲網路梗";
+      return `你現在是互動小說的角色架構師。請嚴格依照以下我已點選好的核心規格，為我產出一份可直接投入長篇互動小說（對齊「小福式互動文風 v1.0.5」與「角色慾望手冊 v2」）的**完整防跑歪角色卡（Markdown 格式）**。
 
 ### 一、基本與世界觀設定
 - **角色姓名**：${nameStr}
@@ -1303,18 +1479,25 @@
 - **護短與照顧方式**：${fmtList(state.careStyle, "務實照顧")}
 - 請同步補齊他的**生活重心**（工作、朋友、壓力源與不圍著玩家轉的日常習慣）。
 
-### 三、Dialogue Fingerprint（聲線指紋）
-- **句長與節奏**：${state.sentenceStyle || "自然貼身"}
-- **語域與氣質**：${state.register || "自然口語"}
-- **接話策略**：${fmtList(state.replyStrategy, "依性格自然回應")}
-- **稱呼演變表**：${state.addressArc || "依關係演變"}
+### 三、Dialogue Fingerprint（對齊 v1.0.5 五行聲線指紋卡）
+1. **句長與完整度**：${state.sentenceStyle || "自然貼身"}
+2. **語域、稱呼與專屬親密語言系統**：${state.register || "自然口語"} ｜ 稱呼演變：${state.addressArc || "依關係演變"}
+   - 平穩時叫法：${state.eroticCalmAddress || "直呼名字"}
+   - 失控／佔有時語言偏向：${state.eroticLoseControlBias || "依人格自然加深"}
+   - 專屬親密詞庫傾向：${fmtList(state.intimateTerms, "依角色職業、階級與語域長出專屬親密稱呼與騷話，不與其他男主共用詞庫")}
+   - 他絕不會說的詞：${tabooStr}
+3. **接話策略**：${fmtList(state.replyStrategy, "依性格自然回應")}
+4. **情緒偏離方式**：${state.emotionDrift || "情緒升高時維持個人句法偏離"}
+5. **絕不共享的節拍**：${state.uniqueBeat || "先說看見的事實再直接動作"}
 - 請附 **5–6 句範例台詞**（涵蓋日常、吃醋、被拒、哄人／嘴硬、親密場景），確保刪掉姓名仍可一眼辨識是他。
 
-### 四、Desire → Action 與被拒殘留（對齊角色慾望手冊 v2）
+### 四、Desire → Action 與被拒殘留（對齊 v1.0.5 第 5 節裁決與慾望手冊 v2）
+- **克制類型與主動形狀**：${state.restraintType || "壓抑型克制：公開守分寸、私下安靜而確定"}
 - **角色主動度**：${describeInitiativePct(state.initiativePct)}
 - **主動落地路徑**：${state.initiative || "依人設自然落地"}
 - **主導權彈性**：${state.dominance || "依情境彈性調整"}
 - **日常 Desire Layer 底色**：${fmtList(state.dailyDesire, "自然生活細節，不強制色情化")}
+- **專屬生活變質起火點／靠近載體**：${fmtList(state.sparkTriggers, "依角色職業與生活物件自然變質（嚴禁無前因姿勢示範，亦禁反覆刷包紮／雨夜／整理衣領）")}
 - **被玩家拒絕後的 Residue 表現**：${state.rejectionResidue || "尊重行動但保留原本慾望，不逆向洗白"}
 - 明文註記：**慾望強度 ≠ 感情階段 ≠ 關係承諾**；單次衝動或玩家連續試探不可跳級。
 
@@ -1324,11 +1507,15 @@
 - **偏好空間與場景**：${fmtList(state.spacePrefs, "自然切換")} ｜ 常玩場景：${fmtList(state.environments, "床／沙發")}
 - **偏好互動項目**：${fmtList(state.activities, "依劇情自然推進")}
 - **粗口／Dirty Talk 密度**：${state.adultVoice || "依原本人格繼承"}
+- **專屬親密語言系統（v1.0.5 指紋防靜音）**：平穩叫法（${state.eroticCalmAddress || "直呼名字"}）｜失控偏向（${state.eroticLoseControlBias || "依人格加深"}）｜詞庫傾向（${fmtList(state.intimateTerms, "依角色底色長出專屬親密詞，絕不輪播共用詞池")}）｜絕不說的詞（${tabooStr}）
 - **親密語言功能**：${fmtList(state.adultSpeechFn, "依人設自然發聲")}
+- **專屬 Dirty Talk 切入點（現場取證）**：${fmtList(state.dirtyTalkHooks, "只咬眼前證據、剛才說過的話或吃醋點，一句一事")}
+- **親密時的真實失誤／不完美細節**：${fmtList(state.intimateFlaws, "主動不等於熟練，保留真實生澀或失控細節")}
+- **最容易戳中他的女主反應點**：${fmtList(state.playerReactionTriggers, "正文須保留女主的腦內吐槽、嘴硬破功與短促自然回嘴，嚴禁讓女主全程失聲")}
 - **第一次親密後人格解鎖**：${fmtList(state.postFirstUnlock, "依人設自然加深")}
 - **面對玩家口頭喊「太快了／不要／不行」的反應**：${state.protestReaction || "依人設處理，默認後台隱藏同意且正文不外顯"}
 - **親密後與隔天 Aftermath**：${state.aftermath || "承接身體痕跡、稱呼與未解介意點，絕不出廠重置"}
-- 實戰底線：身體當真的寫（空間與四肢連續、不瞬移不長第三隻手）、體感與尺寸靠實證呈現、尺度一比一接住、不做復讀機。
+- 對齊 v1.0.5 實戰底線：親密節點分兩級（小節點自然連續，碰到新界線／高潮前未授權／重大選擇才停下給選項）；重要拍從阻力、聲音、體液痕跡、對方反應選當下真正成立的 2–4 類寫透，不逐動作湊齊；女主念頭黏在觸發它的動作或台詞同一段，不獨立成段；吃醋先說看見的事實再直接做下一個動作，不用問句逼她承認；衣物與支點用正文錨點追蹤不跳格；玩家最新明確 Canon Override 優先級永遠高於本卡。
 
 ### 六、OOC 禁例與硬煞車（請原樣寫進角色卡末尾並依人設再補 2 條專屬禁例）
 ${bans}
@@ -1339,15 +1526,16 @@ ${bans}
     function buildLiteText() {
       const titleName = state.name.trim() || "本角色";
       const namingNote = state.name.trim() ? "" : `｜命名規則：${getNamingInstruction().replace(/^（|）$/g, "")}`;
-      return `【${titleName}｜純人類角色速貼配置】
+      const tabooStr = (state.eroticTabooWords || "").trim() || "油膩爹味說教、通用反問句";
+      return `【${titleName}｜純人類角色速貼配置（對齊小福 v1.0.5）】
 1. 身分與階段：${state.age || "28 歲"}純人類成年人｜${state.role.trim() || state.world}${namingNote}｜初始關係：${state.relation}｜上限鎖：${state.stage}。
 2. 體型與反差：${state.bodyDiff}｜底色：${fmtList(state.traits, "克制")}｜反差：${fmtList(state.contrasts, "外冷內黏")}｜光譜：${state.tensionSpectrum}。
 3. 缺點／吃醋／護短：缺點（${fmtList(state.flaws, "嘴硬")}）；吃醋（${fmtList(state.jealousyStyle, "沉默記帳")}）；護短（${fmtList(state.careStyle, "默默收尾")}）。
-4. 聲線指紋：${state.sentenceStyle}｜${state.register}｜接話：${fmtList(state.replyStrategy, "自然")}｜稱呼：${state.addressArc}。
-5. 主動與殘留：主動度 ${describeInitiativePct(state.initiativePct)}｜${state.initiative}｜${state.dominance}｜被拒殘留：${state.rejectionResidue}。
-6. 親密與解鎖：${state.vibe}｜${state.sightline}｜${state.pace}｜起手：${fmtList(state.intimateOpeners, "先親")}｜語域：${state.adultVoice}｜語言功能：${fmtList(state.adultSpeechFn, "哄人")}｜第一次後解鎖：${fmtList(state.postFirstUnlock, "黏度上升")}。
+4. 五行聲線指紋：${state.sentenceStyle}｜${state.register}｜接話：${fmtList(state.replyStrategy, "自然")}｜情緒偏離：${state.emotionDrift}｜專屬節拍：${state.uniqueBeat}｜稱呼：${state.addressArc}。
+5. 主動與殘留：克制類型（${state.restraintType}）｜主動度 ${describeInitiativePct(state.initiativePct)}｜${state.initiative}｜${state.dominance}｜被拒殘留：${state.rejectionResidue}。
+6. 親密語言與解鎖：${state.vibe}｜${state.sightline}｜${state.pace}｜起火點：${fmtList(state.sparkTriggers, "生活自然變質")}｜起手：${fmtList(state.intimateOpeners, "先親")}｜語域：${state.adultVoice}｜平穩叫法：${state.eroticCalmAddress}｜失控偏向：${state.eroticLoseControlBias}｜詞庫傾向：${fmtList(state.intimateTerms, "依人格長出")}｜絕不說：${tabooStr}｜Dirty Talk 切入：${fmtList(state.dirtyTalkHooks, "現場取證")}｜真實失誤：${fmtList(state.intimateFlaws, "主動不等於熟練")}｜戳中點：${fmtList(state.playerReactionTriggers, "女主嘴硬破功")}｜第一次後解鎖：${fmtList(state.postFirstUnlock, "黏度上升")}。
 7. 喊停與餘波：喊太快反應（${state.protestReaction}）｜隔天 Aftermath（${state.aftermath}）。
-8. 四條底線：身體空間與衣物連續、尺寸體感寫實證戒八股、尺度一比一接住不做復讀機、慾望 ≠ 感情跳級且隔天不出廠重置。`;
+8. v1.0.5 硬鎖：小節點自然連續、重大節點才停；身體證據重要拍選 2–4 類真成立的；女主念頭黏同段且不失聲；吃醋先說事實再動作；衣物正文錨點追蹤；玩家最新 Canon Override 優先級置頂。`;
     }
 
     function buildSkeletonText() {
@@ -1359,7 +1547,8 @@ ${bans}
         ? state.oocBans.map((b, i) => `${i + 1}. ${b}`).join("\n")
         : "1. 禁止通用強勢模板與萬用色情話術";
 
-      return `# ${titleName}｜完整角色卡骨架（純人類防跑歪版）
+      const tabooStr = (state.eroticTabooWords || "").trim() || "待填（例：油膩說教、通用反問句）";
+      return `# ${titleName}｜完整角色卡骨架（純人類 · 對齊小福 v1.0.5）
 
 ## 1. 基本檔案與身分定位
 - **姓名**：${skelNameLine}
@@ -1378,18 +1567,25 @@ ${bans}
 - **吃醋方式**：${fmtList(state.jealousyStyle, "待填")}
 - **護短照顧**：${fmtList(state.careStyle, "待填")}
 
-## 3. Dialogue Fingerprint（聲線指紋）
-- **句長與節奏**：${state.sentenceStyle || "待填"}
-- **語域與氣質**：${state.register || "待填"}
-- **接話策略**：${fmtList(state.replyStrategy, "待填")}
-- **稱呼演變**：${state.addressArc || "待填"}
+## 3. Dialogue Fingerprint（v1.0.5 五行聲線指紋卡）
+1. **句長與完整度**：${state.sentenceStyle || "待填"}
+2. **語域與親密語言系統**：${state.register || "待填"} ｜ 稱呼演變：${state.addressArc || "待填"}
+   - 平穩叫法：${state.eroticCalmAddress || "待填"}
+   - 失控偏向：${state.eroticLoseControlBias || "待填"}
+   - 專屬詞庫傾向：${fmtList(state.intimateTerms, "待填")}
+   - 絕不說的詞：${tabooStr}
+3. **接話策略**：${fmtList(state.replyStrategy, "待填")}
+4. **情緒偏離方式**：${state.emotionDrift || "待填"}
+5. **絕不共享的節拍**：${state.uniqueBeat || "待填"}
 - **代表台詞**：（待補 5 句不同情境原聲台詞）
 
-## 4. Desire → Action（對齊角色慾望手冊 v2）
+## 4. Desire → Action（對齊 v1.0.5 第 5 節裁決與慾望手冊 v2）
+- **克制類型與主動形狀**：${state.restraintType || "待填"}
 - **主動度**：${describeInitiativePct(state.initiativePct)}
 - **主動落地方式**：${state.initiative || "待填"}
 - **主導權彈性**：${state.dominance || "待填"}
 - **日常底色表現**：${fmtList(state.dailyDesire, "待填")}
+- **生活變質起火點**：${fmtList(state.sparkTriggers, "待填")}
 - **被拒後 Residue**：${state.rejectionResidue || "待填"}
 
 ## 5. 階段上限鎖（Stage Saturation Guard）
@@ -1401,6 +1597,10 @@ ${bans}
 - **親密起手式**：${fmtList(state.intimateOpeners, "待填")}
 - **偏好空間／場景／互動**：${fmtList(state.spacePrefs, "待填")} ｜ ${fmtList(state.environments, "待填")} ｜ ${fmtList(state.activities, "待填")}
 - **粗口與語域**：${state.adultVoice || "待填"} ｜ **語言功能**：${fmtList(state.adultSpeechFn, "待填")}
+- **親密語言指紋（平穩／失控／詞庫／禁忌）**：${state.eroticCalmAddress || "待填"} ／ ${state.eroticLoseControlBias || "待填"} ／ ${fmtList(state.intimateTerms, "待填")} ／ 絕不說：${tabooStr}
+- **專屬 Dirty Talk 切入點**：${fmtList(state.dirtyTalkHooks, "待填")}
+- **親密真實失誤／不完美**：${fmtList(state.intimateFlaws, "待填")}
+- **最容易戳中他的女主反應點**：${fmtList(state.playerReactionTriggers, "待填")}
 - **第一次親密後解鎖**：${fmtList(state.postFirstUnlock, "待填")}
 - **口頭喊「太快了／不要」反應**：${state.protestReaction || "待填"}
 - **隔天 Aftermath 繼承**：${state.aftermath || "待填"}
@@ -1501,11 +1701,15 @@ ${bans}`;
       state.sentenceStyle = pickOne(OPTIONS.sentenceStyle);
       state.register = pickOne(OPTIONS.register);
       state.replyStrategy = pickMany(OPTIONS.replyStrategy, 2, 2);
+      state.emotionDrift = pickOne(OPTIONS.emotionDrift);
+      state.uniqueBeat = pickOne(OPTIONS.uniqueBeat);
       state.addressArc = pickOne(OPTIONS.addressArc);
+      state.restraintType = pickOne(OPTIONS.restraintType);
       state.initiativePct = 30 + Math.floor(Math.random() * 14) * 5;
       state.initiative = pickOne(OPTIONS.initiative);
       state.dominance = pickOne(OPTIONS.dominance);
       state.dailyDesire = pickMany(OPTIONS.dailyDesire, 2, 3);
+      state.sparkTriggers = pickMany(OPTIONS.sparkTriggers, 1, 2);
       state.rejectionResidue = pickOne(OPTIONS.rejectionResidue);
       state.vibe = pickOne(VIBES).title;
       state.sightline = pickOne(SEG_OPTIONS.sightline);
@@ -1515,7 +1719,13 @@ ${bans}`;
       state.activities = pickMany(OPTIONS.activities, 3, 5);
       state.environments = pickMany(OPTIONS.environments, 3, 5);
       state.adultVoice = pickOne(OPTIONS.adultVoice);
+      state.eroticCalmAddress = pickOne(OPTIONS.eroticCalmAddress);
+      state.eroticLoseControlBias = pickOne(OPTIONS.eroticLoseControlBias);
+      state.intimateTerms = pickMany(OPTIONS.intimateTerms, 1, 2);
       state.adultSpeechFn = pickMany(OPTIONS.adultSpeechFn, 2, 3);
+      state.dirtyTalkHooks = pickMany(OPTIONS.dirtyTalkHooks, 1, 2);
+      state.intimateFlaws = pickMany(OPTIONS.intimateFlaws, 1, 2);
+      state.playerReactionTriggers = pickMany(OPTIONS.playerReactionTriggers, 1, 2);
       state.postFirstUnlock = pickMany(OPTIONS.postFirstUnlock, 2, 3);
       state.protestReaction = pickOne(OPTIONS.protestReaction);
       state.aftermath = pickOne(OPTIONS.aftermath);
@@ -1536,8 +1746,8 @@ ${bans}`;
     }
 
     // Bind events
-    ["inName", "inAge", "inRole", "inNote"].forEach(id => {
-      const map = { inName: "name", inAge: "age", inRole: "role", inNote: "note" };
+    ["inName", "inAge", "inRole", "inNote", "inEroticTaboo"].forEach(id => {
+      const map = { inName: "name", inAge: "age", inRole: "role", inNote: "note", inEroticTaboo: "eroticTabooWords" };
       document.getElementById(id).addEventListener("input", e => {
         state[map[id]] = e.target.value;
         renderOutput();
